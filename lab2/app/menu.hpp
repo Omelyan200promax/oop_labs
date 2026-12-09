@@ -28,13 +28,13 @@ private:
     struct OrderRecord
     {
         Order order;
-        int customerIdx;
+        int customerIdx = 0;
     };
 
     // Запрос клиента на возврат заказа
     struct ReturnRecord
     {
-        int orderId;
+        int orderId = 0;
         std::string reason;
         ReturnRequest request;
         bool processed = false;
