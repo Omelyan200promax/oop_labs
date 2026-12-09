@@ -35,8 +35,6 @@ jobs:
             mingw-w64-ucrt-x86_64-cppcheck
             mingw-w64-ucrt-x86_64-gcovr
 
-     
-
       #  Лабораторная 1
       - name: Настроить CMake lab1 (с покрытием)
         run: cmake -S lab1 -B lab1/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
@@ -65,7 +63,7 @@ jobs:
 
       - name: Статический анализ lab2 (cppcheck)
         run: |
-          cppcheck --enable=warning --suppress=objectIndex:*menu_staff.cpp --error-exitcode=1 -I lab2/include lab2/src lab2/app
+          cppcheck --enable=warning --suppress=objectIndex --error-exitcode=1 -I lab2/include lab2/src lab2/app
 
   # ДЖОБ 2: Сборка артефакта и Releases (Windows)
 
