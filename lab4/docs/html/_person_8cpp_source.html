@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Исходный файл src/Person.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('_person_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Person.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_person_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="_person_8hpp.html">lab4/Person.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;ostream&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelab4.html">lab4</a> {</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="classlab4_1_1_person.html#adbec5aaee07546bca11badc8c4f69259">   12</a></span><a class="code hl_function" href="classlab4_1_1_person.html#adbec5aaee07546bca11badc8c4f69259">Person::Person</a>(std::string <a class="code hl_function" href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">name</a>, <span class="keywordtype">unsigned</span> <a class="code hl_function" href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">age</a>) : <a class="code hl_variable" href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">name_</a>(std::move(<a class="code hl_function" href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">name</a>)), <a class="code hl_variable" href="classlab4_1_1_person.html#a651c419a54b5c63d3c97c95a627e7785">age_</a>(<a class="code hl_function" href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">age</a>) {}</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="foldopen" id="foldopen00014" data-start="{" data-end="}">
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">   14</a></span><span class="keyword">const</span> std::string&amp; <a class="code hl_function" href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">Person::name</a>() const noexcept</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>{</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">name_</a>;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>}</div>
+</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="foldopen" id="foldopen00019" data-start="{" data-end="}">
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno"><a class="line" href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">   19</a></span><span class="keywordtype">unsigned</span> <a class="code hl_function" href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">Person::age</a>() const noexcept</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>{</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1_person.html#a651c419a54b5c63d3c97c95a627e7785">age_</a>;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>}</div>
+</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="}">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classlab4_1_1_person.html#a465c9741c7c6f17e3b4736ae3ea77786">   24</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classlab4_1_1_person.html#a465c9741c7c6f17e3b4736ae3ea77786">Person::operator==</a>(<span class="keyword">const</span> <a class="code hl_function" href="classlab4_1_1_person.html#adbec5aaee07546bca11badc8c4f69259">Person</a>&amp; other) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>{</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">name_</a> == other.name_ &amp;&amp; <a class="code hl_variable" href="classlab4_1_1_person.html#a651c419a54b5c63d3c97c95a627e7785">age_</a> == other.age_;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>}</div>
+</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="foldopen" id="foldopen00029" data-start="{" data-end="}">
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="classlab4_1_1_person.html#a9978949b590f1f9f43b5d7136a51a9d0">   29</a></span><span class="keywordtype">bool</span> <a class="code hl_function" href="classlab4_1_1_person.html#a9978949b590f1f9f43b5d7136a51a9d0">Person::operator&lt;</a>(<span class="keyword">const</span> <a class="code hl_function" href="classlab4_1_1_person.html#adbec5aaee07546bca11badc8c4f69259">Person</a>&amp; other) <span class="keyword">const</span> <span class="keyword">noexcept</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    <span class="keywordflow">if</span> (<a class="code hl_variable" href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">name_</a> != other.name_) {</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">name_</a> &lt; other.name_;</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1_person.html#a651c419a54b5c63d3c97c95a627e7785">age_</a> &lt; other.age_;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>}</div>
+</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span> </div>
+<div class="foldopen" id="foldopen00037" data-start="{" data-end="}">
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="namespacelab4.html#a876df4c0920cb30f14b546ca6893066d">   37</a></span>std::ostream&amp; <a class="code hl_function" href="namespacelab4.html#ad52a9ac26bbb04d09c6900b8638f451f">operator&lt;&lt;</a>(std::ostream&amp; output, <span class="keyword">const</span> <a class="code hl_class" href="classlab4_1_1_person.html">Person</a>&amp; person)</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>{</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    output &lt;&lt; person.<a class="code hl_function" href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">name</a>() &lt;&lt; <span class="stringliteral">&quot; (&quot;</span> &lt;&lt; person.<a class="code hl_function" href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">age</a>() &lt;&lt; <span class="charliteral">&#39;)&#39;</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keywordflow">return</span> output;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>}</div>
+</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>}  <span class="comment">// namespace lab4</span></div>
+<div class="ttc" id="a_person_8hpp_html"><div class="ttname"><a href="_person_8hpp.html">Person.hpp</a></div><div class="ttdoc">Пользовательский класс для демонстрации сортировки объектов.</div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html"><div class="ttname"><a href="classlab4_1_1_person.html">lab4::Person</a></div><div class="ttdoc">Человек: имя и возраст.</div><div class="ttdef"><b>Определения</b> <a href="_person_8hpp_source.html#l00017">Person.hpp:17</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_a0ca1f2f8b24c8ebc25d7f29413007519"><div class="ttname"><a href="classlab4_1_1_person.html#a0ca1f2f8b24c8ebc25d7f29413007519">lab4::Person::name_</a></div><div class="ttdeci">std::string name_</div><div class="ttdef"><b>Определения</b> <a href="_person_8hpp_source.html#l00039">Person.hpp:39</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_a36c382bbf265e36cf898506ce153dde6"><div class="ttname"><a href="classlab4_1_1_person.html#a36c382bbf265e36cf898506ce153dde6">lab4::Person::age</a></div><div class="ttdeci">unsigned age() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00019">Person.cpp:19</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_a465c9741c7c6f17e3b4736ae3ea77786"><div class="ttname"><a href="classlab4_1_1_person.html#a465c9741c7c6f17e3b4736ae3ea77786">lab4::Person::operator==</a></div><div class="ttdeci">bool operator==(const Person &amp;other) const noexcept</div><div class="ttdoc">Равенство по имени и возрасту.</div><div class="ttdef"><b>Определения</b> <a href="#l00024">Person.cpp:24</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_a651c419a54b5c63d3c97c95a627e7785"><div class="ttname"><a href="classlab4_1_1_person.html#a651c419a54b5c63d3c97c95a627e7785">lab4::Person::age_</a></div><div class="ttdeci">unsigned age_</div><div class="ttdef"><b>Определения</b> <a href="_person_8hpp_source.html#l00040">Person.hpp:40</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_a9978949b590f1f9f43b5d7136a51a9d0"><div class="ttname"><a href="classlab4_1_1_person.html#a9978949b590f1f9f43b5d7136a51a9d0">lab4::Person::operator&lt;</a></div><div class="ttdeci">bool operator&lt;(const Person &amp;other) const noexcept</div><div class="ttdoc">Естественный порядок: сначала имя, затем возраст.</div><div class="ttdef"><b>Определения</b> <a href="#l00029">Person.cpp:29</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_ab6261e9455701d16b0ecd6902aa5e046"><div class="ttname"><a href="classlab4_1_1_person.html#ab6261e9455701d16b0ecd6902aa5e046">lab4::Person::name</a></div><div class="ttdeci">const std::string &amp; name() const noexcept</div><div class="ttdef"><b>Определения</b> <a href="#l00014">Person.cpp:14</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_person_html_adbec5aaee07546bca11badc8c4f69259"><div class="ttname"><a href="classlab4_1_1_person.html#adbec5aaee07546bca11badc8c4f69259">lab4::Person::Person</a></div><div class="ttdeci">Person(std::string name, unsigned age)</div><div class="ttdoc">Создаёт человека.</div><div class="ttdef"><b>Определения</b> <a href="#l00012">Person.cpp:12</a></div></div>
+<div class="ttc" id="anamespacelab4_html"><div class="ttname"><a href="namespacelab4.html">lab4</a></div><div class="ttdef"><b>Определения</b> <a href="_binary_tree_sort_8hpp_source.html#l00014">BinaryTreeSort.hpp:14</a></div></div>
+<div class="ttc" id="anamespacelab4_html_ad52a9ac26bbb04d09c6900b8638f451f"><div class="ttname"><a href="namespacelab4.html#ad52a9ac26bbb04d09c6900b8638f451f">lab4::operator&lt;&lt;</a></div><div class="ttdeci">std::ostream &amp; operator&lt;&lt;(std::ostream &amp;output, const DirectedGraph&lt; T &gt; &amp;graph)</div><div class="ttdoc">Выводит граф: вершины и рёбра.</div><div class="ttdef"><b>Определения</b> <a href="_directed_graph_8hpp_source.html#l00489">DirectedGraph.hpp:489</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a href="_person_8cpp.html">Person.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

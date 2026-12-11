@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Исходный файл app/sorting_menu.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('sorting__menu_8hpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">sorting_menu.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="sorting__menu_8hpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;vector&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &quot;<a class="code" href="console__io_8hpp.html">console_io.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &quot;<a class="code" href="_person_8hpp.html">lab4/Person.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelab4_1_1app.html">lab4::app</a> {</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span></div>
+<div class="foldopen" id="foldopen00021" data-start="{" data-end="};">
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_sorting_menu.html">   21</a></span><span class="keyword">class </span><a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#a1989ab4ba43cdd84d7a9414a81d9a0bf">SortingMenu</a> {</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#a1989ab4ba43cdd84d7a9414a81d9a0bf">SortingMenu</a>(<a class="code hl_class" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; io);</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#ac71c0f482a6669fa616022017d10d419">run</a>();</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccc">   31</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccc">Algorithm</a> { <a class="code hl_enumvalue" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9">BinaryTree</a>, <a class="code hl_enumvalue" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76">MsdRadix</a> };</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538">   34</a></span>    <span class="keyword">enum class</span> <a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928">PersonKey</a> { <a class="code hl_enumvalue" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538">Age</a>, <a class="code hl_enumvalue" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987">Name</a> };</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#ad13a7e6e71ec06bb4963bf679da475a1">sortIntegers</a>();</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#a79c9f9a48abbabcf74499596623a3d5a">sortStrings</a>();</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#ac18cd3a321bc0eaea5c9f1f2f54caa17">sortPeople</a>();</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccc">Algorithm</a> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#a96eba624889699d9308a4aa3c25ca7d7">askAlgorithm</a>();</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928">PersonKey</a> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#aa53ad0d19c0ab4e83440956bde39a230">askPersonKey</a>();</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    std::vector&lt;int&gt; <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#aba89f8b2c7b590c4a91be644c9991aa3">readIntegers</a>();</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>    std::vector&lt;std::string&gt; <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#ac8a582c299b162df1d1ffbd09991750f">readWords</a>();</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>    std::vector&lt;Person&gt; <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#aba54a88d8007a50f95af4b1f4203ee76">readPeople</a>();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_sorting_menu.html#a69d8b02de439e89db8d73f102efbd54e">sortPeopleBy</a>(<a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccc">Algorithm</a> algorithm, <a class="code hl_enumeration" href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928">PersonKey</a> key, std::vector&lt;Person&gt;&amp; people) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_sorting_menu.html#a5087806ab79bc61d7a3e58030e21fba3">   47</a></span>    <a class="code hl_class" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; <a class="code hl_variable" href="classlab4_1_1app_1_1_sorting_menu.html#a5087806ab79bc61d7a3e58030e21fba3">io_</a>;</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>};</div>
+</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span> </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>}  <span class="comment">// namespace lab4::app</span></div>
+<div class="ttc" id="a_person_8hpp_html"><div class="ttname"><a href="_person_8hpp.html">Person.hpp</a></div><div class="ttdoc">Пользовательский класс для демонстрации сортировки объектов.</div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_console_io_html"><div class="ttname"><a href="classlab4_1_1app_1_1_console_io.html">lab4::app::ConsoleIo</a></div><div class="ttdoc">Обёртка над потоками ввода-вывода: подсказки и проверка введённых значений.</div><div class="ttdef"><b>Определения</b> <a href="console__io_8hpp_source.html#l00055">console_io.hpp:55</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a1989ab4ba43cdd84d7a9414a81d9a0bf"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a1989ab4ba43cdd84d7a9414a81d9a0bf">lab4::app::SortingMenu::SortingMenu</a></div><div class="ttdeci">SortingMenu(ConsoleIo &amp;io)</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00067">sorting_menu.cpp:67</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a5087806ab79bc61d7a3e58030e21fba3"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a5087806ab79bc61d7a3e58030e21fba3">lab4::app::SortingMenu::io_</a></div><div class="ttdeci">ConsoleIo &amp; io_</div><div class="ttdef"><b>Определения</b> <a href="#l00047">sorting_menu.hpp:47</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a58f63757496532eafe11dce6cefddccc"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccc">lab4::app::SortingMenu::Algorithm</a></div><div class="ttdeci">Algorithm</div><div class="ttdoc">Алгоритм сортировки, выбираемый пользователем.</div><div class="ttdef"><b>Определения</b> <a href="#l00031">sorting_menu.hpp:31</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76">lab4::app::SortingMenu::Algorithm::MsdRadix</a></div><div class="ttdeci">@ MsdRadix</div><div class="ttdef"><b>Определения</b> <a href="#l00031">sorting_menu.hpp:31</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9">lab4::app::SortingMenu::Algorithm::BinaryTree</a></div><div class="ttdeci">@ BinaryTree</div><div class="ttdef"><b>Определения</b> <a href="#l00031">sorting_menu.hpp:31</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a69d8b02de439e89db8d73f102efbd54e"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a69d8b02de439e89db8d73f102efbd54e">lab4::app::SortingMenu::sortPeopleBy</a></div><div class="ttdeci">void sortPeopleBy(Algorithm algorithm, PersonKey key, std::vector&lt; Person &gt; &amp;people) const</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00188">sorting_menu.cpp:188</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a79c9f9a48abbabcf74499596623a3d5a"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a79c9f9a48abbabcf74499596623a3d5a">lab4::app::SortingMenu::sortStrings</a></div><div class="ttdeci">void sortStrings()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00174">sorting_menu.cpp:174</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_a96eba624889699d9308a4aa3c25ca7d7"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#a96eba624889699d9308a4aa3c25ca7d7">lab4::app::SortingMenu::askAlgorithm</a></div><div class="ttdeci">Algorithm askAlgorithm()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00079">sorting_menu.cpp:79</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_aa53ad0d19c0ab4e83440956bde39a230"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#aa53ad0d19c0ab4e83440956bde39a230">lab4::app::SortingMenu::askPersonKey</a></div><div class="ttdeci">PersonKey askPersonKey()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00094">sorting_menu.cpp:94</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_aba54a88d8007a50f95af4b1f4203ee76"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#aba54a88d8007a50f95af4b1f4203ee76">lab4::app::SortingMenu::readPeople</a></div><div class="ttdeci">std::vector&lt; Person &gt; readPeople()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00134">sorting_menu.cpp:134</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_aba89f8b2c7b590c4a91be644c9991aa3"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#aba89f8b2c7b590c4a91be644c9991aa3">lab4::app::SortingMenu::readIntegers</a></div><div class="ttdeci">std::vector&lt; int &gt; readIntegers()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00109">sorting_menu.cpp:109</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_ac18cd3a321bc0eaea5c9f1f2f54caa17"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#ac18cd3a321bc0eaea5c9f1f2f54caa17">lab4::app::SortingMenu::sortPeople</a></div><div class="ttdeci">void sortPeople()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00201">sorting_menu.cpp:201</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_ac71c0f482a6669fa616022017d10d419"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#ac71c0f482a6669fa616022017d10d419">lab4::app::SortingMenu::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Запускает подменю.</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00069">sorting_menu.cpp:69</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_ac8a582c299b162df1d1ffbd09991750f"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#ac8a582c299b162df1d1ffbd09991750f">lab4::app::SortingMenu::readWords</a></div><div class="ttdeci">std::vector&lt; std::string &gt; readWords()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00127">sorting_menu.cpp:127</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_ad13a7e6e71ec06bb4963bf679da475a1"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#ad13a7e6e71ec06bb4963bf679da475a1">lab4::app::SortingMenu::sortIntegers</a></div><div class="ttdeci">void sortIntegers()</div><div class="ttdef"><b>Определения</b> <a href="sorting__menu_8cpp_source.html#l00153">sorting_menu.cpp:153</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_afed4d0b351d8ab166caf408c95798928"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928">lab4::app::SortingMenu::PersonKey</a></div><div class="ttdeci">PersonKey</div><div class="ttdoc">Поле объекта Person, по которому выполняется сортировка.</div><div class="ttdef"><b>Определения</b> <a href="#l00034">sorting_menu.hpp:34</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987">lab4::app::SortingMenu::PersonKey::Name</a></div><div class="ttdeci">@ Name</div><div class="ttdef"><b>Определения</b> <a href="#l00034">sorting_menu.hpp:34</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_sorting_menu_html_afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538"><div class="ttname"><a href="classlab4_1_1app_1_1_sorting_menu.html#afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538">lab4::app::SortingMenu::PersonKey::Age</a></div><div class="ttdeci">@ Age</div><div class="ttdef"><b>Определения</b> <a href="#l00034">sorting_menu.hpp:34</a></div></div>
+<div class="ttc" id="aconsole__io_8hpp_html"><div class="ttname"><a href="console__io_8hpp.html">console_io.hpp</a></div><div class="ttdoc">Ввод-вывод консольного приложения и общий цикл меню.</div></div>
+<div class="ttc" id="anamespacelab4_1_1app_html"><div class="ttname"><a href="namespacelab4_1_1app.html">lab4::app</a></div><div class="ttdef"><b>Определения</b> <a href="console__io_8cpp_source.html#l00010">console_io.cpp:11</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="sorting__menu_8hpp.html">sorting_menu.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

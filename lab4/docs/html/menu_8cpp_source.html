@@ -1,0 +1,134 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Исходный файл app/menu.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('menu_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">menu.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="menu_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="menu_8hpp.html">menu.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelab4_1_1app.html">lab4::app</a> {</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_menu.html#a105249fe0f644aae992ecc3fbb32bf92">    9</a></span><a class="code hl_function" href="classlab4_1_1app_1_1_menu.html#a105249fe0f644aae992ecc3fbb32bf92">Menu::Menu</a>(<a class="code hl_class" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; io) : <a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a0c8856b65afcc6756708f1fc3ed2ebe9">io_</a>(io), <a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a0f1b1e64da3307734f4ef1131cd600a9">sortingMenu_</a>(io), <a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a4d8f4095430e47241881d191febe6a57">graphMenu_</a>(io) {}</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="foldopen" id="foldopen00011" data-start="{" data-end="}">
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_menu.html#af59e0f5c56912ce1ceb20f4c245b2a8e">   11</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_menu.html#af59e0f5c56912ce1ceb20f4c245b2a8e">Menu::run</a>()</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span>{</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>    <span class="keyword">const</span> std::vector&lt;MenuItem&gt; items{</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>        {<span class="stringliteral">&quot;Сортировки (Binary tree sort, MSD Radix sort)&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a0f1b1e64da3307734f4ef1131cd600a9">sortingMenu_</a>.run(); }},</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>        {<span class="stringliteral">&quot;Ориентированный граф&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a4d8f4095430e47241881d191febe6a57">graphMenu_</a>.run(); }},</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>    };</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <a class="code hl_function" href="namespacelab4_1_1app.html#a2287c8d8cdaddea9d1809535b9d5e743">runMenuLoop</a>(<a class="code hl_variable" href="classlab4_1_1app_1_1_menu.html#a0c8856b65afcc6756708f1fc3ed2ebe9">io_</a>, <span class="stringliteral">&quot;Лабораторная работа №4. Главное меню&quot;</span>, items, <span class="stringliteral">&quot;Выход&quot;</span>);</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>}</div>
+</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>}  <span class="comment">// namespace lab4::app</span></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_console_io_html"><div class="ttname"><a href="classlab4_1_1app_1_1_console_io.html">lab4::app::ConsoleIo</a></div><div class="ttdoc">Обёртка над потоками ввода-вывода: подсказки и проверка введённых значений.</div><div class="ttdef"><b>Определения</b> <a href="console__io_8hpp_source.html#l00055">console_io.hpp:55</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_menu_html_a0c8856b65afcc6756708f1fc3ed2ebe9"><div class="ttname"><a href="classlab4_1_1app_1_1_menu.html#a0c8856b65afcc6756708f1fc3ed2ebe9">lab4::app::Menu::io_</a></div><div class="ttdeci">ConsoleIo &amp; io_</div><div class="ttdef"><b>Определения</b> <a href="menu_8hpp_source.html#l00025">menu.hpp:25</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_menu_html_a0f1b1e64da3307734f4ef1131cd600a9"><div class="ttname"><a href="classlab4_1_1app_1_1_menu.html#a0f1b1e64da3307734f4ef1131cd600a9">lab4::app::Menu::sortingMenu_</a></div><div class="ttdeci">SortingMenu sortingMenu_</div><div class="ttdef"><b>Определения</b> <a href="menu_8hpp_source.html#l00026">menu.hpp:26</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_menu_html_a105249fe0f644aae992ecc3fbb32bf92"><div class="ttname"><a href="classlab4_1_1app_1_1_menu.html#a105249fe0f644aae992ecc3fbb32bf92">lab4::app::Menu::Menu</a></div><div class="ttdeci">Menu(ConsoleIo &amp;io)</div><div class="ttdef"><b>Определения</b> <a href="#l00009">menu.cpp:9</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_menu_html_a4d8f4095430e47241881d191febe6a57"><div class="ttname"><a href="classlab4_1_1app_1_1_menu.html#a4d8f4095430e47241881d191febe6a57">lab4::app::Menu::graphMenu_</a></div><div class="ttdeci">GraphMenu graphMenu_</div><div class="ttdef"><b>Определения</b> <a href="menu_8hpp_source.html#l00027">menu.hpp:27</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_menu_html_af59e0f5c56912ce1ceb20f4c245b2a8e"><div class="ttname"><a href="classlab4_1_1app_1_1_menu.html#af59e0f5c56912ce1ceb20f4c245b2a8e">lab4::app::Menu::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Запускает главное меню и работает, пока пользователь не выберет выход.</div><div class="ttdef"><b>Определения</b> <a href="#l00011">menu.cpp:11</a></div></div>
+<div class="ttc" id="amenu_8hpp_html"><div class="ttname"><a href="menu_8hpp.html">menu.hpp</a></div><div class="ttdoc">Главное меню приложения.</div></div>
+<div class="ttc" id="anamespacelab4_1_1app_html"><div class="ttname"><a href="namespacelab4_1_1app.html">lab4::app</a></div><div class="ttdef"><b>Определения</b> <a href="console__io_8cpp_source.html#l00010">console_io.cpp:11</a></div></div>
+<div class="ttc" id="anamespacelab4_1_1app_html_a2287c8d8cdaddea9d1809535b9d5e743"><div class="ttname"><a href="namespacelab4_1_1app.html#a2287c8d8cdaddea9d1809535b9d5e743">lab4::app::runMenuLoop</a></div><div class="ttdeci">void runMenuLoop(ConsoleIo &amp;io, const std::string &amp;title, const std::vector&lt; MenuItem &gt; &amp;items, const std::string &amp;exitTitle)</div><div class="ttdoc">Показывает меню и выполняет выбранные пункты, пока не выбран выход.</div><div class="ttdef"><b>Определения</b> <a href="console__io_8cpp_source.html#l00084">console_io.cpp:84</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="menu_8cpp.html">menu.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

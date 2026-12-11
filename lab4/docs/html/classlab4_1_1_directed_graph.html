@@ -1,0 +1,3171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Шаблон класса lab4::DirectedGraph&lt; T &gt;</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classlab4_1_1_directed_graph.html','','classlab4_1_1_directed_graph-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Шаблон класса lab4::DirectedGraph&lt; T &gt;</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Ориентированный граф без кратных рёбер (петли допускаются).  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Открытые типы</h2></td></tr>
+<tr id="pub-types-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Типы</div></td></tr>
+<tr class="memitem:a7f6fb21a9e61dfdf9dc3968d34b036e4" id="r_a7f6fb21a9e61dfdf9dc3968d34b036e4"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f6fb21a9e61dfdf9dc3968d34b036e4">value_type</a> = T</td></tr>
+<tr class="memitem:a4d1648854f4db8141bdab6987cd0a596" id="r_a4d1648854f4db8141bdab6987cd0a596"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d1648854f4db8141bdab6987cd0a596">vertex_id_type</a> = <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td></tr>
+<tr class="memitem:affcbb33727f48276453e04e5a85aec45" id="r_affcbb33727f48276453e04e5a85aec45"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affcbb33727f48276453e04e5a85aec45">vertex_type</a> = <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;</td></tr>
+<tr class="memitem:aa64eb2c227b24aefe1b9d19170f0589c" id="r_aa64eb2c227b24aefe1b9d19170f0589c"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa64eb2c227b24aefe1b9d19170f0589c">edge_type</a> = <a class="el" href="structlab4_1_1_edge.html">Edge</a></td></tr>
+<tr class="memitem:aab4b5c7bf552d61d0acbdfb94ccfd683" id="r_aab4b5c7bf552d61d0acbdfb94ccfd683"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> = std::size_t</td></tr>
+<tr id="pub-types-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по рёбрам (рёбра неизменяемы, поэтому константный вариант совпадает с обычным)</div></td></tr>
+<tr class="memitem:a86ab03dd3765cbab50193e5c68d8dff7" id="r_a86ab03dd3765cbab50193e5c68d8dff7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_edge_iterator.html">detail::EdgeIterator</a>&lt;T&gt;</td></tr>
+<tr class="memitem:a5c3a21d093b6e6539baf3a1777e5034b" id="r_a5c3a21d093b6e6539baf3a1777e5034b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a> = <a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a></td></tr>
+<tr class="memitem:a0afc190fb59f90a920929f1bf4c0548e" id="r_a0afc190fb59f90a920929f1bf4c0548e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a>&gt;</td></tr>
+<tr class="memitem:af565812087501663badc5d9b1c172e6a" id="r_af565812087501663badc5d9b1c172e6a"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af565812087501663badc5d9b1c172e6a">const_reverse_edge_iterator</a> = <a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a></td></tr>
+<tr id="pub-types-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по рёбрам, инцидентным вершине</div></td></tr>
+<tr class="memitem:a9d6960cdac33aca6da5270966d9dbc6f" id="r_a9d6960cdac33aca6da5270966d9dbc6f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_incident_edge_iterator.html">detail::IncidentEdgeIterator</a>&lt;T&gt;</td></tr>
+<tr class="memitem:aff937091f566e4a3e53e6446fb386ca1" id="r_aff937091f566e4a3e53e6446fb386ca1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff937091f566e4a3e53e6446fb386ca1">const_incident_edge_iterator</a> = <a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a></td></tr>
+<tr class="memitem:a465b249a430ea616288b73ceb946b31e" id="r_a465b249a430ea616288b73ceb946b31e"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a>&gt;</td></tr>
+<tr class="memitem:a89102b2319f210e3047deeab13dc19ff" id="r_a89102b2319f210e3047deeab13dc19ff"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89102b2319f210e3047deeab13dc19ff">const_reverse_incident_edge_iterator</a> = <a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a></td></tr>
+<tr id="pub-types-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по смежным вершинам</div></td></tr>
+<tr class="memitem:abfa1967432e6a25681f602fb9fe0b8b2" id="r_abfa1967432e6a25681f602fb9fe0b8b2"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">detail::AdjacentIterator</a>&lt;T, false&gt;</td></tr>
+<tr class="memitem:ad6475a60a51a254a64a551475fa5bb5f" id="r_ad6475a60a51a254a64a551475fa5bb5f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">detail::AdjacentIterator</a>&lt;T, true&gt;</td></tr>
+<tr class="memitem:ae3d7fae9d473bbc3af23414ea0737a93" id="r_ae3d7fae9d473bbc3af23414ea0737a93"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3d7fae9d473bbc3af23414ea0737a93">reverse_adjacent_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a>&gt;</td></tr>
+<tr class="memitem:a6d27d1605c0841851eceacdeafcec21f" id="r_a6d27d1605c0841851eceacdeafcec21f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d27d1605c0841851eceacdeafcec21f">const_reverse_adjacent_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a97e6af904ccdc355b113aaecd7969add" id="r_a97e6af904ccdc355b113aaecd7969add"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a97e6af904ccdc355b113aaecd7969add">DirectedGraph</a> ()=default</td></tr>
+<tr class="memdesc:a97e6af904ccdc355b113aaecd7969add"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт пустой граф.  <br /></td></tr>
+<tr class="memitem:a98b5a1590e55b28cd71e6a4801d59142" id="r_a98b5a1590e55b28cd71e6a4801d59142"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98b5a1590e55b28cd71e6a4801d59142">DirectedGraph</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;other)=default</td></tr>
+<tr class="memdesc:a98b5a1590e55b28cd71e6a4801d59142"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор копирования (глубокое копирование вершин и рёбер).  <br /></td></tr>
+<tr class="memitem:afc759fef210b9036b8c63f831b4e3788" id="r_afc759fef210b9036b8c63f831b4e3788"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc759fef210b9036b8c63f831b4e3788">operator=</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;other)=default</td></tr>
+<tr class="memdesc:afc759fef210b9036b8c63f831b4e3788"><td class="mdescLeft">&#160;</td><td class="mdescRight">Присваивание копированием.  <br /></td></tr>
+<tr class="memitem:a1f0276d9651af22036397f3cf3534559" id="r_a1f0276d9651af22036397f3cf3534559"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f0276d9651af22036397f3cf3534559">~DirectedGraph</a> ()=default</td></tr>
+<tr class="memdesc:a1f0276d9651af22036397f3cf3534559"><td class="mdescLeft">&#160;</td><td class="mdescRight">Деструктор; память освобождается стандартными контейнерами.  <br /></td></tr>
+<tr class="memitem:a50e806184aa9e281c2f65f428b28e5e2" id="r_a50e806184aa9e281c2f65f428b28e5e2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50e806184aa9e281c2f65f428b28e5e2">empty</a> () const noexcept</td></tr>
+<tr class="memitem:a1559c38409ead80289fc7d98334d73c5" id="r_a1559c38409ead80289fc7d98334d73c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1559c38409ead80289fc7d98334d73c5">clear</a> () noexcept</td></tr>
+<tr class="memdesc:a1559c38409ead80289fc7d98334d73c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет все вершины и рёбра; нумерация идентификаторов начинается заново.  <br /></td></tr>
+<tr class="memitem:a1a51fafd292575847e83fa0f3e5bd395" id="r_a1a51fafd292575847e83fa0f3e5bd395"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a51fafd292575847e83fa0f3e5bd395">vertexCount</a> () const noexcept</td></tr>
+<tr class="memitem:a396028e41aee862ead012a346d5ca8b0" id="r_a396028e41aee862ead012a346d5ca8b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a396028e41aee862ead012a346d5ca8b0">edgeCount</a> () const noexcept</td></tr>
+<tr class="memitem:adfbacc59e0ba3dd7c8bcfa4bb0d7a78d" id="r_adfbacc59e0ba3dd7c8bcfa4bb0d7a78d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adfbacc59e0ba3dd7c8bcfa4bb0d7a78d">hasVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:acbff3ca63b01a8b46610e5df7fdd4e71" id="r_acbff3ca63b01a8b46610e5df7fdd4e71"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbff3ca63b01a8b46610e5df7fdd4e71">hasEdge</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to) const</td></tr>
+<tr class="memitem:ab49c9a1de41e294d76f5664a5f07e272" id="r_ab49c9a1de41e294d76f5664a5f07e272"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab49c9a1de41e294d76f5664a5f07e272">degree</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memdesc:ab49c9a1de41e294d76f5664a5f07e272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Степень вершины: число входящих плюс число исходящих рёбер.  <br /></td></tr>
+<tr class="memitem:ab6d82773e98755377db2a5b26ea425b1" id="r_ab6d82773e98755377db2a5b26ea425b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6d82773e98755377db2a5b26ea425b1">inDegree</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memdesc:ab6d82773e98755377db2a5b26ea425b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число входящих рёбер.  <br /></td></tr>
+<tr class="memitem:a94e5188871506db7d555271d43ad51df" id="r_a94e5188871506db7d555271d43ad51df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94e5188871506db7d555271d43ad51df">outDegree</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memdesc:a94e5188871506db7d555271d43ad51df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Число исходящих рёбер.  <br /></td></tr>
+<tr class="memitem:a28e41457a55fb7972acab8df183c79cc" id="r_a28e41457a55fb7972acab8df183c79cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28e41457a55fb7972acab8df183c79cc">edgeDegree</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to) const</td></tr>
+<tr class="memdesc:a28e41457a55fb7972acab8df183c79cc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Степень ребра: число других рёбер, имеющих с ним общую вершину.  <br /></td></tr>
+<tr class="memitem:a12beb3e85bef75669f2f3d7c0f93e0b8" id="r_a12beb3e85bef75669f2f3d7c0f93e0b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12beb3e85bef75669f2f3d7c0f93e0b8">addVertex</a> (T value)</td></tr>
+<tr class="memdesc:a12beb3e85bef75669f2f3d7c0f93e0b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Добавляет вершину.  <br /></td></tr>
+<tr class="memitem:a90dbb163862bd766e4164907a59bf81b" id="r_a90dbb163862bd766e4164907a59bf81b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90dbb163862bd766e4164907a59bf81b">addEdge</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to)</td></tr>
+<tr class="memdesc:a90dbb163862bd766e4164907a59bf81b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Добавляет ребро from -&gt; to.  <br /></td></tr>
+<tr class="memitem:a1b155414c56dfadc10b038d4c94635cd" id="r_a1b155414c56dfadc10b038d4c94635cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b155414c56dfadc10b038d4c94635cd">removeVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memdesc:a1b155414c56dfadc10b038d4c94635cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет вершину вместе со всеми инцидентными рёбрами.  <br /></td></tr>
+<tr class="memitem:a3e7c4e6be0dbefd151bddd4b5010d097" id="r_a3e7c4e6be0dbefd151bddd4b5010d097"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e7c4e6be0dbefd151bddd4b5010d097">removeEdge</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to)</td></tr>
+<tr class="memdesc:a3e7c4e6be0dbefd151bddd4b5010d097"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет ребро from -&gt; to.  <br /></td></tr>
+<tr class="memitem:a1b54efca829c6bdc82b06fd0bc66d19a" id="r_a1b54efca829c6bdc82b06fd0bc66d19a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b54efca829c6bdc82b06fd0bc66d19a">eraseVertex</a> (<a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> position)</td></tr>
+<tr class="memdesc:a1b54efca829c6bdc82b06fd0bc66d19a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет вершину по итератору.  <br /></td></tr>
+<tr class="memitem:a2e75af3036628b5e278045704870345b" id="r_a2e75af3036628b5e278045704870345b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e75af3036628b5e278045704870345b">eraseEdge</a> (<a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a> position)</td></tr>
+<tr class="memdesc:a2e75af3036628b5e278045704870345b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет ребро по итератору.  <br /></td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Доступ к вершинам</div></td></tr>
+<tr class="memitem:a7934e455bab66e83a6cda370313ac894" id="r_a7934e455bab66e83a6cda370313ac894"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affcbb33727f48276453e04e5a85aec45">vertex_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7934e455bab66e83a6cda370313ac894">getVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memdesc:a7934e455bab66e83a6cda370313ac894"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вершина по идентификатору.  <br /></td></tr>
+<tr class="memitem:a1bcffa985a63e2d0fceb0159631fe146" id="r_a1bcffa985a63e2d0fceb0159631fe146"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="#affcbb33727f48276453e04e5a85aec45">vertex_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bcffa985a63e2d0fceb0159631fe146">getVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memdesc:a1bcffa985a63e2d0fceb0159631fe146"><td class="mdescLeft">&#160;</td><td class="mdescRight">Вершина по идентификатору (только чтение).  <br /></td></tr>
+<tr class="memitem:ac24f521a2c23164abe918ddf7b14ba7c" id="r_ac24f521a2c23164abe918ddf7b14ba7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac24f521a2c23164abe918ddf7b14ba7c">findVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:aed9fdeb773fe26b61db0606e9196dcf6" id="r_aed9fdeb773fe26b61db0606e9196dcf6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed9fdeb773fe26b61db0606e9196dcf6">findVertex</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a82d62dcdb2a9f92982f5e1c9af0200c6" id="r_a82d62dcdb2a9f92982f5e1c9af0200c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82d62dcdb2a9f92982f5e1c9af0200c6">findEdge</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to) const</td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по рёбрам</div></td></tr>
+<tr class="memitem:a8cf92a5fea2bb4f50d4ba231105f43d7" id="r_a8cf92a5fea2bb4f50d4ba231105f43d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cf92a5fea2bb4f50d4ba231105f43d7">beginEdges</a> () const</td></tr>
+<tr class="memitem:af8c81fab734824f2221251387e2f9cf3" id="r_af8c81fab734824f2221251387e2f9cf3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8c81fab734824f2221251387e2f9cf3">endEdges</a> () const</td></tr>
+<tr class="memitem:a35bc370dbf874da6223fd9c8eafbc69c" id="r_a35bc370dbf874da6223fd9c8eafbc69c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35bc370dbf874da6223fd9c8eafbc69c">cbeginEdges</a> () const</td></tr>
+<tr class="memitem:a70974b81f9c8c738a535e4bf6a457835" id="r_a70974b81f9c8c738a535e4bf6a457835"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70974b81f9c8c738a535e4bf6a457835">cendEdges</a> () const</td></tr>
+<tr class="memitem:a7d9d656c7a8952c9bb55a9e940aa3d82" id="r_a7d9d656c7a8952c9bb55a9e940aa3d82"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d9d656c7a8952c9bb55a9e940aa3d82">rbeginEdges</a> () const</td></tr>
+<tr class="memitem:a7f72baab4f2dc51e9868a75c4abd598e" id="r_a7f72baab4f2dc51e9868a75c4abd598e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f72baab4f2dc51e9868a75c4abd598e">rendEdges</a> () const</td></tr>
+<tr class="memitem:a07b53af724905dfe0234f7e29761cc49" id="r_a07b53af724905dfe0234f7e29761cc49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#af565812087501663badc5d9b1c172e6a">const_reverse_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07b53af724905dfe0234f7e29761cc49">crbeginEdges</a> () const</td></tr>
+<tr class="memitem:aebaf5c3ea97aaec87561e8da8d123c0f" id="r_aebaf5c3ea97aaec87561e8da8d123c0f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#af565812087501663badc5d9b1c172e6a">const_reverse_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebaf5c3ea97aaec87561e8da8d123c0f">crendEdges</a> () const</td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по рёбрам, инцидентным вершине (все методы бросают GraphError, если вершины нет)</div></td></tr>
+<tr class="memitem:afdce45fae1a40dd6bfad24c230befee6" id="r_afdce45fae1a40dd6bfad24c230befee6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdce45fae1a40dd6bfad24c230befee6">beginIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a1f72b45601e59f667ef236afa9dd0fc4" id="r_a1f72b45601e59f667ef236afa9dd0fc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f72b45601e59f667ef236afa9dd0fc4">endIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a3548e8e06fe600878cf211b2cad951d9" id="r_a3548e8e06fe600878cf211b2cad951d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aff937091f566e4a3e53e6446fb386ca1">const_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3548e8e06fe600878cf211b2cad951d9">cbeginIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a0cdedee51c47f321a8dd095937bb2e2d" id="r_a0cdedee51c47f321a8dd095937bb2e2d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aff937091f566e4a3e53e6446fb386ca1">const_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cdedee51c47f321a8dd095937bb2e2d">cendIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:ad355745cf3fafe658c9b375a8926d6ea" id="r_ad355745cf3fafe658c9b375a8926d6ea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad355745cf3fafe658c9b375a8926d6ea">rbeginIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:ad636bcd2edfc25ff30c1ac2feeb0da57" id="r_ad636bcd2edfc25ff30c1ac2feeb0da57"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad636bcd2edfc25ff30c1ac2feeb0da57">rendIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a5a45acf4cd5feb95cd6053fcb7f61400" id="r_a5a45acf4cd5feb95cd6053fcb7f61400"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a89102b2319f210e3047deeab13dc19ff">const_reverse_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a45acf4cd5feb95cd6053fcb7f61400">crbeginIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:aa5a5e390482d7bfecd126ec924ac6c0d" id="r_aa5a5e390482d7bfecd126ec924ac6c0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a89102b2319f210e3047deeab13dc19ff">const_reverse_incident_edge_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5a5e390482d7bfecd126ec924ac6c0d">crendIncidentEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Итераторы по смежным вершинам (все методы бросают GraphError, если вершины нет)</div></td></tr>
+<tr class="memitem:a42e51b14c53df89baf91767b6cc065f4" id="r_a42e51b14c53df89baf91767b6cc065f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42e51b14c53df89baf91767b6cc065f4">beginAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:aee41d0a5419241df9e3bc7db79f31a8a" id="r_aee41d0a5419241df9e3bc7db79f31a8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee41d0a5419241df9e3bc7db79f31a8a">endAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:a404fb4566d6e6e6ac10cfa51862293b1" id="r_a404fb4566d6e6e6ac10cfa51862293b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a404fb4566d6e6e6ac10cfa51862293b1">beginAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:aa16d505ff9ef75d7c6981e65e05d2d7e" id="r_aa16d505ff9ef75d7c6981e65e05d2d7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa16d505ff9ef75d7c6981e65e05d2d7e">endAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a2d1ba47e610aca90a4993de6b7755987" id="r_a2d1ba47e610aca90a4993de6b7755987"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d1ba47e610aca90a4993de6b7755987">cbeginAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a0e8fded41025f92594016ef13b1623a6" id="r_a0e8fded41025f92594016ef13b1623a6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e8fded41025f92594016ef13b1623a6">cendAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:a74e91b28aafc38464bdd5847a1d8042a" id="r_a74e91b28aafc38464bdd5847a1d8042a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae3d7fae9d473bbc3af23414ea0737a93">reverse_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74e91b28aafc38464bdd5847a1d8042a">rbeginAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:ada8bf5ac82db00fc9ab6f9a6e3b81e7a" id="r_ada8bf5ac82db00fc9ab6f9a6e3b81e7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae3d7fae9d473bbc3af23414ea0737a93">reverse_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada8bf5ac82db00fc9ab6f9a6e3b81e7a">rendAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:a91565f0562179e9abab13ed6e47ed9c2" id="r_a91565f0562179e9abab13ed6e47ed9c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6d27d1605c0841851eceacdeafcec21f">const_reverse_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91565f0562179e9abab13ed6e47ed9c2">crbeginAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:aef8b9bfe1633815e190b693bc9998304" id="r_aef8b9bfe1633815e190b693bc9998304"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6d27d1605c0841851eceacdeafcec21f">const_reverse_adjacent_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef8b9bfe1633815e190b693bc9998304">crendAdjacentVertices</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
+Закрытые типы</h2></td></tr>
+<tr class="memitem:a0315f5ab8860378cefb01daddaeec438" id="r_a0315f5ab8860378cefb01daddaeec438"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> = detail::VertexRecord&lt;T&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:a44417b46f8e9a4ea31a9e3c1d263342b" id="r_a44417b46f8e9a4ea31a9e3c1d263342b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44417b46f8e9a4ea31a9e3c1d263342b">requireRecord</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memitem:a70be9f41d2b3c714bbba65efdd09e33f" id="r_a70be9f41d2b3c714bbba65efdd09e33f"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70be9f41d2b3c714bbba65efdd09e33f">requireRecord</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id) const</td></tr>
+<tr class="memitem:abfceb9104b0b9a20e4186827d5e5f176" id="r_abfceb9104b0b9a20e4186827d5e5f176"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfceb9104b0b9a20e4186827d5e5f176">requireEdge</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to) const</td></tr>
+<tr class="memitem:af851f1d89b96839f78c671490be474d3" id="r_af851f1d89b96839f78c671490be474d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af851f1d89b96839f78c671490be474d3">detachEdges</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> id)</td></tr>
+<tr class="memdesc:af851f1d89b96839f78c671490be474d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Удаляет все рёбра, инцидентные вершине, из списков соседних вершин и уменьшает счётчик рёбер.  <br /></td></tr>
+<tr class="memitem:aabcfb8eecb92976c29fc8494477a2d22" id="r_aabcfb8eecb92976c29fc8494477a2d22"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aabcfb8eecb92976c29fc8494477a2d22">compare</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;other) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-static-methods" class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Закрытые статические члены</h2></td></tr>
+<tr class="memitem:abebb821820f66d5f6ac5cf765bc62e72" id="r_abebb821820f66d5f6ac5cf765bc62e72"><td class="memItemLeft" align="right" valign="top">static std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abebb821820f66d5f6ac5cf765bc62e72">describe</a> (<a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from, <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to)</td></tr>
+<tr class="memitem:aa3538338df4600ba4dc095a8d581d519" id="r_aa3538338df4600ba4dc095a8d581d519"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3538338df4600ba4dc095a8d581d519">incidentEdgeCount</a> (const <a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp;record)</td></tr>
+<tr class="memitem:aeb4ed007bb24c0ecd5f3592b620f715e" id="r_aeb4ed007bb24c0ecd5f3592b620f715e"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb4ed007bb24c0ecd5f3592b620f715e">compareVertices</a> (const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt; T &gt; &amp;left, const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt; T &gt; &amp;right)</td></tr>
+<tr class="memitem:a699015cd61e87017251b7fab493a0bfa" id="r_a699015cd61e87017251b7fab493a0bfa"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a699015cd61e87017251b7fab493a0bfa">compareEdges</a> (const <a class="el" href="structlab4_1_1_edge.html">Edge</a> &amp;left, const <a class="el" href="structlab4_1_1_edge.html">Edge</a> &amp;right)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a29c0abf407ce791621823ec2591e5f3d" id="r_a29c0abf407ce791621823ec2591e5f3d"><td class="memItemLeft" align="right" valign="top">detail::VertexMap&lt; T &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29c0abf407ce791621823ec2591e5f3d">vertices_</a></td></tr>
+<tr class="memitem:abff30ebf89c0667f9b2dc15b6179568b" id="r_abff30ebf89c0667f9b2dc15b6179568b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abff30ebf89c0667f9b2dc15b6179568b">nextId_</a> = 0</td></tr>
+<tr class="memitem:adf0963a92e0c494fcd7ac856b95db56b" id="r_adf0963a92e0c494fcd7ac856b95db56b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf0963a92e0c494fcd7ac856b95db56b">edgeCount_</a> = 0</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Друзья</h2></td></tr>
+<tr id="friends-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Сравнение графов</div></td></tr>
+<tr><td colspan="2" class="ititle"><div class="groupText"><p>Графы сравниваются лексикографически: сначала последовательности вершин (идентификатор, затем значение), затем последовательности рёбер.</p>
+<p>Для сравнения T должен поддерживать operator&lt;. </p>
+</div></td></tr>
+<tr class="memitem:a4ec933e5b29bd3168010a6f0c7456c24" id="r_a4ec933e5b29bd3168010a6f0c7456c24"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ec933e5b29bd3168010a6f0c7456c24">operator==</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+<tr class="memitem:aee2a3cf30e4db3a66c112a46f75ef2c0" id="r_aee2a3cf30e4db3a66c112a46f75ef2c0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee2a3cf30e4db3a66c112a46f75ef2c0">operator!=</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+<tr class="memitem:a778fd6bb6294a407cbe5914a0311a44a" id="r_a778fd6bb6294a407cbe5914a0311a44a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a778fd6bb6294a407cbe5914a0311a44a">operator&lt;</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+<tr class="memitem:a5a7e4217d431c0ae69635f65910c9e68" id="r_a5a7e4217d431c0ae69635f65910c9e68"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5a7e4217d431c0ae69635f65910c9e68">operator&gt;</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+<tr class="memitem:a1760875c6ff32abe255d93bc391918f7" id="r_a1760875c6ff32abe255d93bc391918f7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1760875c6ff32abe255d93bc391918f7">operator&lt;=</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+<tr class="memitem:ab0dd314e9a8ff9f6b498c7f9bb4582e5" id="r_ab0dd314e9a8ff9f6b498c7f9bb4582e5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0dd314e9a8ff9f6b498c7f9bb4582e5">operator&gt;=</a> (const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;left, const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp;right)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Итераторы по вершинам</h2></td></tr>
+<tr class="memitem:a3438bdc122557faae6eefb87b1d24201" id="r_a3438bdc122557faae6eefb87b1d24201"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_vertex_iterator.html">detail::VertexIterator</a>&lt;T, false&gt;</td></tr>
+<tr class="memitem:a2a71f2e5e26033c6c0daa9b528ddd734" id="r_a2a71f2e5e26033c6c0daa9b528ddd734"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> = <a class="el" href="classlab4_1_1detail_1_1_vertex_iterator.html">detail::VertexIterator</a>&lt;T, true&gt;</td></tr>
+<tr class="memitem:ac22cafef81477412856d957f921d7845" id="r_ac22cafef81477412856d957f921d7845"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac22cafef81477412856d957f921d7845">reverse_vertex_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&gt;</td></tr>
+<tr class="memitem:a4002a61806ac5c80801a644399a764e8" id="r_a4002a61806ac5c80801a644399a764e8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4002a61806ac5c80801a644399a764e8">const_reverse_vertex_iterator</a> = std::reverse_iterator&lt;<a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&gt;</td></tr>
+<tr class="memitem:a33a59da1da5d48af88c8c7942dacf0ec" id="r_a33a59da1da5d48af88c8c7942dacf0ec"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33a59da1da5d48af88c8c7942dacf0ec">beginVertices</a> ()</td></tr>
+<tr class="memitem:ae29a9d5a18b45049f7dd9717cca6e60c" id="r_ae29a9d5a18b45049f7dd9717cca6e60c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae29a9d5a18b45049f7dd9717cca6e60c">endVertices</a> ()</td></tr>
+<tr class="memitem:a3abc120ddf2bac5ed42a51151b352d69" id="r_a3abc120ddf2bac5ed42a51151b352d69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3abc120ddf2bac5ed42a51151b352d69">beginVertices</a> () const</td></tr>
+<tr class="memitem:aa8be3c5aab65869522206456fa683576" id="r_aa8be3c5aab65869522206456fa683576"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8be3c5aab65869522206456fa683576">endVertices</a> () const</td></tr>
+<tr class="memitem:a0a8fdb84aeda33f91ff5c380d3b5ad2c" id="r_a0a8fdb84aeda33f91ff5c380d3b5ad2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a8fdb84aeda33f91ff5c380d3b5ad2c">cbeginVertices</a> () const</td></tr>
+<tr class="memitem:ab5fbecad809bafec9d2ed9d0acb064d3" id="r_ab5fbecad809bafec9d2ed9d0acb064d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5fbecad809bafec9d2ed9d0acb064d3">cendVertices</a> () const</td></tr>
+<tr class="memitem:a4eb2c78f8d70e7e1b8dbdbe4262e68ba" id="r_a4eb2c78f8d70e7e1b8dbdbe4262e68ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ac22cafef81477412856d957f921d7845">reverse_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4eb2c78f8d70e7e1b8dbdbe4262e68ba">rbeginVertices</a> ()</td></tr>
+<tr class="memitem:a21744901c4205c4649415cae27d0e080" id="r_a21744901c4205c4649415cae27d0e080"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ac22cafef81477412856d957f921d7845">reverse_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a21744901c4205c4649415cae27d0e080">rendVertices</a> ()</td></tr>
+<tr class="memitem:ad6be2f94a7e98302575be221621e30fa" id="r_ad6be2f94a7e98302575be221621e30fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4002a61806ac5c80801a644399a764e8">const_reverse_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad6be2f94a7e98302575be221621e30fa">crbeginVertices</a> () const</td></tr>
+<tr class="memitem:af2fbb5913d832096b260d74d82a33df7" id="r_af2fbb5913d832096b260d74d82a33df7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a4002a61806ac5c80801a644399a764e8">const_reverse_vertex_iterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2fbb5913d832096b260d74d82a33df7">crendVertices</a> () const</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T&gt;<br />
+class lab4::DirectedGraph&lt; T &gt;</div><p>Ориентированный граф без кратных рёбер (петли допускаются). </p>
+<p>Внутреннее представление — упорядоченные списки рёбер: у каждой вершины есть список исходящих рёбер (упорядочен по концу) и список входящих (упорядочен по началу). Наружу представление не раскрывается: доступны только методы и итераторы.</p>
+<p>Вершины идентифицируются значениями <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282" title="Непрозрачный идентификатор вершины; выдаётся графом и никогда не переиспользуется.">VertexId</a>, которые выдаёт <a class="el" href="#a12beb3e85bef75669f2f3d7c0f93e0b8" title="Добавляет вершину.">addVertex()</a>. Идентификаторы не переиспользуются, поэтому итераторы и идентификаторы остальных вершин не изменяются при удалении.</p>
+<p>Определения:</p><ul>
+<li>степень вершины = число входящих + число исходящих рёбер (петля учитывается дважды);</li>
+<li>степень ребра = число других рёбер, имеющих с ним общую вершину;</li>
+<li>смежные вершины данной — вершины, в которые ведут её исходящие рёбра;</li>
+<li>инцидентные вершине рёбра — все исходящие и все входящие рёбра.</li>
+</ul>
+<p>Инвалидация итераторов: удаление вершины или ребра инвалидирует только итераторы, указывающие на удаляемые элементы (в том числе на рёбра, инцидентные удаляемой вершине).</p>
+<dl class="tparams"><dt>Параметры шаблона</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Тип значения, хранимого в вершине. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00069">69</a></p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Определения типов</h2>
+<a id="abfa1967432e6a25681f602fb9fe0b8b2" name="abfa1967432e6a25681f602fb9fe0b8b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfa1967432e6a25681f602fb9fe0b8b2">&#9670;&#160;</a></span>adjacent_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::adjacent_iterator = <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">detail::AdjacentIterator</a>&lt;T, false&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00106">106</a></p>
+
+</div>
+</div>
+<a id="ad6475a60a51a254a64a551475fa5bb5f" name="ad6475a60a51a254a64a551475fa5bb5f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6475a60a51a254a64a551475fa5bb5f">&#9670;&#160;</a></span>const_adjacent_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_adjacent_iterator = <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">detail::AdjacentIterator</a>&lt;T, true&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00107">107</a></p>
+
+</div>
+</div>
+<a id="a5c3a21d093b6e6539baf3a1777e5034b" name="a5c3a21d093b6e6539baf3a1777e5034b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c3a21d093b6e6539baf3a1777e5034b">&#9670;&#160;</a></span>const_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_edge_iterator = <a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00091">91</a></p>
+
+</div>
+</div>
+<a id="aff937091f566e4a3e53e6446fb386ca1" name="aff937091f566e4a3e53e6446fb386ca1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff937091f566e4a3e53e6446fb386ca1">&#9670;&#160;</a></span>const_incident_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_incident_edge_iterator = <a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00099">99</a></p>
+
+</div>
+</div>
+<a id="a6d27d1605c0841851eceacdeafcec21f" name="a6d27d1605c0841851eceacdeafcec21f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d27d1605c0841851eceacdeafcec21f">&#9670;&#160;</a></span>const_reverse_adjacent_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_reverse_adjacent_iterator = std::reverse_iterator&lt;<a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00109">109</a></p>
+
+</div>
+</div>
+<a id="af565812087501663badc5d9b1c172e6a" name="af565812087501663badc5d9b1c172e6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af565812087501663badc5d9b1c172e6a">&#9670;&#160;</a></span>const_reverse_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_reverse_edge_iterator = <a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00093">93</a></p>
+
+</div>
+</div>
+<a id="a89102b2319f210e3047deeab13dc19ff" name="a89102b2319f210e3047deeab13dc19ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89102b2319f210e3047deeab13dc19ff">&#9670;&#160;</a></span>const_reverse_incident_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_reverse_incident_edge_iterator = <a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00101">101</a></p>
+
+</div>
+</div>
+<a id="a4002a61806ac5c80801a644399a764e8" name="a4002a61806ac5c80801a644399a764e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4002a61806ac5c80801a644399a764e8">&#9670;&#160;</a></span>const_reverse_vertex_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_reverse_vertex_iterator = std::reverse_iterator&lt;<a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00085">85</a></p>
+
+</div>
+</div>
+<a id="a2a71f2e5e26033c6c0daa9b528ddd734" name="a2a71f2e5e26033c6c0daa9b528ddd734"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a71f2e5e26033c6c0daa9b528ddd734">&#9670;&#160;</a></span>const_vertex_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::const_vertex_iterator = <a class="el" href="classlab4_1_1detail_1_1_vertex_iterator.html">detail::VertexIterator</a>&lt;T, true&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00083">83</a></p>
+
+</div>
+</div>
+<a id="a86ab03dd3765cbab50193e5c68d8dff7" name="a86ab03dd3765cbab50193e5c68d8dff7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86ab03dd3765cbab50193e5c68d8dff7">&#9670;&#160;</a></span>edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::edge_iterator = <a class="el" href="classlab4_1_1detail_1_1_edge_iterator.html">detail::EdgeIterator</a>&lt;T&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00090">90</a></p>
+
+</div>
+</div>
+<a id="aa64eb2c227b24aefe1b9d19170f0589c" name="aa64eb2c227b24aefe1b9d19170f0589c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa64eb2c227b24aefe1b9d19170f0589c">&#9670;&#160;</a></span>edge_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::edge_type = <a class="el" href="structlab4_1_1_edge.html">Edge</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00076">76</a></p>
+
+</div>
+</div>
+<a id="a9d6960cdac33aca6da5270966d9dbc6f" name="a9d6960cdac33aca6da5270966d9dbc6f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d6960cdac33aca6da5270966d9dbc6f">&#9670;&#160;</a></span>incident_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::incident_edge_iterator = <a class="el" href="classlab4_1_1detail_1_1_incident_edge_iterator.html">detail::IncidentEdgeIterator</a>&lt;T&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00098">98</a></p>
+
+</div>
+</div>
+<a id="a0315f5ab8860378cefb01daddaeec438" name="a0315f5ab8860378cefb01daddaeec438"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0315f5ab8860378cefb01daddaeec438">&#9670;&#160;</a></span>Record</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::Record = detail::VertexRecord&lt;T&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00389">389</a></p>
+
+</div>
+</div>
+<a id="ae3d7fae9d473bbc3af23414ea0737a93" name="ae3d7fae9d473bbc3af23414ea0737a93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3d7fae9d473bbc3af23414ea0737a93">&#9670;&#160;</a></span>reverse_adjacent_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::reverse_adjacent_iterator = std::reverse_iterator&lt;<a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00108">108</a></p>
+
+</div>
+</div>
+<a id="a0afc190fb59f90a920929f1bf4c0548e" name="a0afc190fb59f90a920929f1bf4c0548e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0afc190fb59f90a920929f1bf4c0548e">&#9670;&#160;</a></span>reverse_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::reverse_edge_iterator = std::reverse_iterator&lt;<a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00092">92</a></p>
+
+</div>
+</div>
+<a id="a465b249a430ea616288b73ceb946b31e" name="a465b249a430ea616288b73ceb946b31e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a465b249a430ea616288b73ceb946b31e">&#9670;&#160;</a></span>reverse_incident_edge_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::reverse_incident_edge_iterator = std::reverse_iterator&lt;<a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00100">100</a></p>
+
+</div>
+</div>
+<a id="ac22cafef81477412856d957f921d7845" name="ac22cafef81477412856d957f921d7845"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac22cafef81477412856d957f921d7845">&#9670;&#160;</a></span>reverse_vertex_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::reverse_vertex_iterator = std::reverse_iterator&lt;<a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00084">84</a></p>
+
+</div>
+</div>
+<a id="aab4b5c7bf552d61d0acbdfb94ccfd683" name="aab4b5c7bf552d61d0acbdfb94ccfd683"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aab4b5c7bf552d61d0acbdfb94ccfd683">&#9670;&#160;</a></span>size_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::size_type = std::size_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00077">77</a></p>
+
+</div>
+</div>
+<a id="a7f6fb21a9e61dfdf9dc3968d34b036e4" name="a7f6fb21a9e61dfdf9dc3968d34b036e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6fb21a9e61dfdf9dc3968d34b036e4">&#9670;&#160;</a></span>value_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::value_type = T</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00073">73</a></p>
+
+</div>
+</div>
+<a id="a4d1648854f4db8141bdab6987cd0a596" name="a4d1648854f4db8141bdab6987cd0a596"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d1648854f4db8141bdab6987cd0a596">&#9670;&#160;</a></span>vertex_id_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::vertex_id_type = <a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00074">74</a></p>
+
+</div>
+</div>
+<a id="a3438bdc122557faae6eefb87b1d24201" name="a3438bdc122557faae6eefb87b1d24201"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3438bdc122557faae6eefb87b1d24201">&#9670;&#160;</a></span>vertex_iterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::vertex_iterator = <a class="el" href="classlab4_1_1detail_1_1_vertex_iterator.html">detail::VertexIterator</a>&lt;T, false&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00082">82</a></p>
+
+</div>
+</div>
+<a id="affcbb33727f48276453e04e5a85aec45" name="affcbb33727f48276453e04e5a85aec45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affcbb33727f48276453e04e5a85aec45">&#9670;&#160;</a></span>vertex_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::vertex_type = <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00075">75</a></p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a97e6af904ccdc355b113aaecd7969add" name="a97e6af904ccdc355b113aaecd7969add"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a97e6af904ccdc355b113aaecd7969add">&#9670;&#160;</a></span>DirectedGraph() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::DirectedGraph </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт пустой граф. </p>
+
+</div>
+</div>
+<a id="a98b5a1590e55b28cd71e6a4801d59142" name="a98b5a1590e55b28cd71e6a4801d59142"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98b5a1590e55b28cd71e6a4801d59142">&#9670;&#160;</a></span>DirectedGraph() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::DirectedGraph </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Конструктор копирования (глубокое копирование вершин и рёбер). </p>
+
+</div>
+</div>
+<a id="a1f0276d9651af22036397f3cf3534559" name="a1f0276d9651af22036397f3cf3534559"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f0276d9651af22036397f3cf3534559">&#9670;&#160;</a></span>~DirectedGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::~<a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Деструктор; память освобождается стандартными контейнерами. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a90dbb163862bd766e4164907a59bf81b" name="a90dbb163862bd766e4164907a59bf81b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90dbb163862bd766e4164907a59bf81b">&#9670;&#160;</a></span>addEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::addEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Добавляет ребро from -&gt; to. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если одной из вершин нет или такое ребро уже есть. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00196">196</a></p>
+
+</div>
+</div>
+<a id="a12beb3e85bef75669f2f3d7c0f93e0b8" name="a12beb3e85bef75669f2f3d7c0f93e0b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a12beb3e85bef75669f2f3d7c0f93e0b8">&#9670;&#160;</a></span>addVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::addVertex </td>
+          <td>(</td>
+          <td class="paramtype">T</td>          <td class="paramname"><span class="paramname"><em>value</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Добавляет вершину. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Значение вершины. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Идентификатор новой вершины. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00184">184</a></p>
+
+</div>
+</div>
+<a id="a42e51b14c53df89baf91767b6cc065f4" name="a42e51b14c53df89baf91767b6cc065f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a42e51b14c53df89baf91767b6cc065f4">&#9670;&#160;</a></span>beginAdjacentVertices() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00339">339</a></p>
+
+</div>
+</div>
+<a id="a404fb4566d6e6e6ac10cfa51862293b1" name="a404fb4566d6e6e6ac10cfa51862293b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a404fb4566d6e6e6ac10cfa51862293b1">&#9670;&#160;</a></span>beginAdjacentVertices() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00347">347</a></p>
+
+</div>
+</div>
+<a id="a8cf92a5fea2bb4f50d4ba231105f43d7" name="a8cf92a5fea2bb4f50d4ba231105f43d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cf92a5fea2bb4f50d4ba231105f43d7">&#9670;&#160;</a></span>beginEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00306">306</a></p>
+
+</div>
+</div>
+<a id="afdce45fae1a40dd6bfad24c230befee6" name="afdce45fae1a40dd6bfad24c230befee6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdce45fae1a40dd6bfad24c230befee6">&#9670;&#160;</a></span>beginIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00318">318</a></p>
+
+</div>
+</div>
+<a id="a33a59da1da5d48af88c8c7942dacf0ec" name="a33a59da1da5d48af88c8c7942dacf0ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33a59da1da5d48af88c8c7942dacf0ec">&#9670;&#160;</a></span>beginVertices() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00292">292</a></p>
+
+</div>
+</div>
+<a id="a3abc120ddf2bac5ed42a51151b352d69" name="a3abc120ddf2bac5ed42a51151b352d69"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3abc120ddf2bac5ed42a51151b352d69">&#9670;&#160;</a></span>beginVertices() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::beginVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00294">294</a></p>
+
+</div>
+</div>
+<a id="a2d1ba47e610aca90a4993de6b7755987" name="a2d1ba47e610aca90a4993de6b7755987"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d1ba47e610aca90a4993de6b7755987">&#9670;&#160;</a></span>cbeginAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cbeginAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00349">349</a></p>
+
+</div>
+</div>
+<a id="a35bc370dbf874da6223fd9c8eafbc69c" name="a35bc370dbf874da6223fd9c8eafbc69c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35bc370dbf874da6223fd9c8eafbc69c">&#9670;&#160;</a></span>cbeginEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cbeginEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00308">308</a></p>
+
+</div>
+</div>
+<a id="a3548e8e06fe600878cf211b2cad951d9" name="a3548e8e06fe600878cf211b2cad951d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3548e8e06fe600878cf211b2cad951d9">&#9670;&#160;</a></span>cbeginIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aff937091f566e4a3e53e6446fb386ca1">const_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cbeginIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00323">323</a></p>
+
+</div>
+</div>
+<a id="a0a8fdb84aeda33f91ff5c380d3b5ad2c" name="a0a8fdb84aeda33f91ff5c380d3b5ad2c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a8fdb84aeda33f91ff5c380d3b5ad2c">&#9670;&#160;</a></span>cbeginVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cbeginVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00296">296</a></p>
+
+</div>
+</div>
+<a id="a0e8fded41025f92594016ef13b1623a6" name="a0e8fded41025f92594016ef13b1623a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e8fded41025f92594016ef13b1623a6">&#9670;&#160;</a></span>cendAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cendAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00353">353</a></p>
+
+</div>
+</div>
+<a id="a70974b81f9c8c738a535e4bf6a457835" name="a70974b81f9c8c738a535e4bf6a457835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70974b81f9c8c738a535e4bf6a457835">&#9670;&#160;</a></span>cendEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cendEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00309">309</a></p>
+
+</div>
+</div>
+<a id="a0cdedee51c47f321a8dd095937bb2e2d" name="a0cdedee51c47f321a8dd095937bb2e2d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cdedee51c47f321a8dd095937bb2e2d">&#9670;&#160;</a></span>cendIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aff937091f566e4a3e53e6446fb386ca1">const_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cendIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00324">324</a></p>
+
+</div>
+</div>
+<a id="ab5fbecad809bafec9d2ed9d0acb064d3" name="ab5fbecad809bafec9d2ed9d0acb064d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5fbecad809bafec9d2ed9d0acb064d3">&#9670;&#160;</a></span>cendVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::cendVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00297">297</a></p>
+
+</div>
+</div>
+<a id="a1559c38409ead80289fc7d98334d73c5" name="a1559c38409ead80289fc7d98334d73c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1559c38409ead80289fc7d98334d73c5">&#9670;&#160;</a></span>clear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::clear </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет все вершины и рёбра; нумерация идентификаторов начинается заново. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00128">128</a></p>
+
+</div>
+</div>
+<a id="aabcfb8eecb92976c29fc8494477a2d22" name="aabcfb8eecb92976c29fc8494477a2d22"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabcfb8eecb92976c29fc8494477a2d22">&#9670;&#160;</a></span>compare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::compare </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00444">444</a></p>
+
+</div>
+</div>
+<a id="a699015cd61e87017251b7fab493a0bfa" name="a699015cd61e87017251b7fab493a0bfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a699015cd61e87017251b7fab493a0bfa">&#9670;&#160;</a></span>compareEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::compareEdges </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structlab4_1_1_edge.html">Edge</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="structlab4_1_1_edge.html">Edge</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00465">465</a></p>
+
+</div>
+</div>
+<a id="aeb4ed007bb24c0ecd5f3592b620f715e" name="aeb4ed007bb24c0ecd5f3592b620f715e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb4ed007bb24c0ecd5f3592b620f715e">&#9670;&#160;</a></span>compareVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::compareVertices </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00454">454</a></p>
+
+</div>
+</div>
+<a id="a91565f0562179e9abab13ed6e47ed9c2" name="a91565f0562179e9abab13ed6e47ed9c2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91565f0562179e9abab13ed6e47ed9c2">&#9670;&#160;</a></span>crbeginAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6d27d1605c0841851eceacdeafcec21f">const_reverse_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crbeginAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00365">365</a></p>
+
+</div>
+</div>
+<a id="a07b53af724905dfe0234f7e29761cc49" name="a07b53af724905dfe0234f7e29761cc49"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07b53af724905dfe0234f7e29761cc49">&#9670;&#160;</a></span>crbeginEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#af565812087501663badc5d9b1c172e6a">const_reverse_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crbeginEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00312">312</a></p>
+
+</div>
+</div>
+<a id="a5a45acf4cd5feb95cd6053fcb7f61400" name="a5a45acf4cd5feb95cd6053fcb7f61400"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a45acf4cd5feb95cd6053fcb7f61400">&#9670;&#160;</a></span>crbeginIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a89102b2319f210e3047deeab13dc19ff">const_reverse_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crbeginIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00333">333</a></p>
+
+</div>
+</div>
+<a id="ad6be2f94a7e98302575be221621e30fa" name="ad6be2f94a7e98302575be221621e30fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6be2f94a7e98302575be221621e30fa">&#9670;&#160;</a></span>crbeginVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4002a61806ac5c80801a644399a764e8">const_reverse_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crbeginVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00300">300</a></p>
+
+</div>
+</div>
+<a id="aef8b9bfe1633815e190b693bc9998304" name="aef8b9bfe1633815e190b693bc9998304"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef8b9bfe1633815e190b693bc9998304">&#9670;&#160;</a></span>crendAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6d27d1605c0841851eceacdeafcec21f">const_reverse_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crendAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00369">369</a></p>
+
+</div>
+</div>
+<a id="aebaf5c3ea97aaec87561e8da8d123c0f" name="aebaf5c3ea97aaec87561e8da8d123c0f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebaf5c3ea97aaec87561e8da8d123c0f">&#9670;&#160;</a></span>crendEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#af565812087501663badc5d9b1c172e6a">const_reverse_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crendEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00313">313</a></p>
+
+</div>
+</div>
+<a id="aa5a5e390482d7bfecd126ec924ac6c0d" name="aa5a5e390482d7bfecd126ec924ac6c0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa5a5e390482d7bfecd126ec924ac6c0d">&#9670;&#160;</a></span>crendIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a89102b2319f210e3047deeab13dc19ff">const_reverse_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crendIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00334">334</a></p>
+
+</div>
+</div>
+<a id="af2fbb5913d832096b260d74d82a33df7" name="af2fbb5913d832096b260d74d82a33df7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2fbb5913d832096b260d74d82a33df7">&#9670;&#160;</a></span>crendVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a4002a61806ac5c80801a644399a764e8">const_reverse_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::crendVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00301">301</a></p>
+
+</div>
+</div>
+<a id="ab49c9a1de41e294d76f5664a5f07e272" name="ab49c9a1de41e294d76f5664a5f07e272"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab49c9a1de41e294d76f5664a5f07e272">&#9670;&#160;</a></span>degree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::degree </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Степень вершины: число входящих плюс число исходящих рёбер. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00155">155</a></p>
+
+</div>
+</div>
+<a id="abebb821820f66d5f6ac5cf765bc62e72" name="abebb821820f66d5f6ac5cf765bc62e72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abebb821820f66d5f6ac5cf765bc62e72">&#9670;&#160;</a></span>describe()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::string <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::describe </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00391">391</a></p>
+
+</div>
+</div>
+<a id="af851f1d89b96839f78c671490be474d3" name="af851f1d89b96839f78c671490be474d3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af851f1d89b96839f78c671490be474d3">&#9670;&#160;</a></span>detachEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::detachEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет все рёбра, инцидентные вершине, из списков соседних вершин и уменьшает счётчик рёбер. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00428">428</a></p>
+
+</div>
+</div>
+<a id="a396028e41aee862ead012a346d5ca8b0" name="a396028e41aee862ead012a346d5ca8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a396028e41aee862ead012a346d5ca8b0">&#9670;&#160;</a></span>edgeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::edgeCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Количество рёбер. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00139">139</a></p>
+
+</div>
+</div>
+<a id="a28e41457a55fb7972acab8df183c79cc" name="a28e41457a55fb7972acab8df183c79cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28e41457a55fb7972acab8df183c79cc">&#9670;&#160;</a></span>edgeDegree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::edgeDegree </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Степень ребра: число других рёбер, имеющих с ним общую вершину. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если ребра нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00167">167</a></p>
+
+</div>
+</div>
+<a id="a50e806184aa9e281c2f65f428b28e5e2" name="a50e806184aa9e281c2f65f428b28e5e2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50e806184aa9e281c2f65f428b28e5e2">&#9670;&#160;</a></span>empty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::empty </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>true, если в графе нет вершин. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00125">125</a></p>
+
+</div>
+</div>
+<a id="aee41d0a5419241df9e3bc7db79f31a8a" name="aee41d0a5419241df9e3bc7db79f31a8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee41d0a5419241df9e3bc7db79f31a8a">&#9670;&#160;</a></span>endAdjacentVertices() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#abfa1967432e6a25681f602fb9fe0b8b2">adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00343">343</a></p>
+
+</div>
+</div>
+<a id="aa16d505ff9ef75d7c6981e65e05d2d7e" name="aa16d505ff9ef75d7c6981e65e05d2d7e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa16d505ff9ef75d7c6981e65e05d2d7e">&#9670;&#160;</a></span>endAdjacentVertices() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ad6475a60a51a254a64a551475fa5bb5f">const_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00348">348</a></p>
+
+</div>
+</div>
+<a id="af8c81fab734824f2221251387e2f9cf3" name="af8c81fab734824f2221251387e2f9cf3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8c81fab734824f2221251387e2f9cf3">&#9670;&#160;</a></span>endEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00307">307</a></p>
+
+</div>
+</div>
+<a id="a1f72b45601e59f667ef236afa9dd0fc4" name="a1f72b45601e59f667ef236afa9dd0fc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f72b45601e59f667ef236afa9dd0fc4">&#9670;&#160;</a></span>endIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a9d6960cdac33aca6da5270966d9dbc6f">incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00322">322</a></p>
+
+</div>
+</div>
+<a id="ae29a9d5a18b45049f7dd9717cca6e60c" name="ae29a9d5a18b45049f7dd9717cca6e60c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29a9d5a18b45049f7dd9717cca6e60c">&#9670;&#160;</a></span>endVertices() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00293">293</a></p>
+
+</div>
+</div>
+<a id="aa8be3c5aab65869522206456fa683576" name="aa8be3c5aab65869522206456fa683576"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8be3c5aab65869522206456fa683576">&#9670;&#160;</a></span>endVertices() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::endVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00295">295</a></p>
+
+</div>
+</div>
+<a id="a2e75af3036628b5e278045704870345b" name="a2e75af3036628b5e278045704870345b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2e75af3036628b5e278045704870345b">&#9670;&#160;</a></span>eraseEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a86ab03dd3765cbab50193e5c68d8dff7">edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::eraseEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет ребро по итератору. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>Итератор на удаляемое ребро этого графа. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Итератор на следующее ребро. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если <code class="param">position</code> равен <a class="el" href="#af8c81fab734824f2221251387e2f9cf3">endEdges()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00252">252</a></p>
+
+</div>
+</div>
+<a id="a1b54efca829c6bdc82b06fd0bc66d19a" name="a1b54efca829c6bdc82b06fd0bc66d19a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b54efca829c6bdc82b06fd0bc66d19a">&#9670;&#160;</a></span>eraseVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::eraseVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет вершину по итератору. </p>
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">position</td><td>Итератор на удаляемую вершину этого графа. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Возвращает</dt><dd>Итератор на следующую вершину. </dd></dl>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если <code class="param">position</code> равен <a class="el" href="#ae29a9d5a18b45049f7dd9717cca6e60c">endVertices()</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00237">237</a></p>
+
+</div>
+</div>
+<a id="a82d62dcdb2a9f92982f5e1c9af0200c6" name="a82d62dcdb2a9f92982f5e1c9af0200c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82d62dcdb2a9f92982f5e1c9af0200c6">&#9670;&#160;</a></span>findEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a5c3a21d093b6e6539baf3a1777e5034b">const_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::findEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Итератор на ребро или <a class="el" href="#af8c81fab734824f2221251387e2f9cf3">endEdges()</a>, если ребра нет. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00279">279</a></p>
+
+</div>
+</div>
+<a id="ac24f521a2c23164abe918ddf7b14ba7c" name="ac24f521a2c23164abe918ddf7b14ba7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac24f521a2c23164abe918ddf7b14ba7c">&#9670;&#160;</a></span>findVertex() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3438bdc122557faae6eefb87b1d24201">vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::findVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Итератор на вершину или <a class="el" href="#ae29a9d5a18b45049f7dd9717cca6e60c">endVertices()</a>, если вершины нет. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00273">273</a></p>
+
+</div>
+</div>
+<a id="aed9fdeb773fe26b61db0606e9196dcf6" name="aed9fdeb773fe26b61db0606e9196dcf6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed9fdeb773fe26b61db0606e9196dcf6">&#9670;&#160;</a></span>findVertex() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a2a71f2e5e26033c6c0daa9b528ddd734">const_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::findVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Итератор на вершину или <a class="el" href="#ab5fbecad809bafec9d2ed9d0acb064d3">cendVertices()</a>, если вершины нет. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00276">276</a></p>
+
+</div>
+</div>
+<a id="a7934e455bab66e83a6cda370313ac894" name="a7934e455bab66e83a6cda370313ac894"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7934e455bab66e83a6cda370313ac894">&#9670;&#160;</a></span>getVertex() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#affcbb33727f48276453e04e5a85aec45">vertex_type</a> &amp; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::getVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вершина по идентификатору. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00267">267</a></p>
+
+</div>
+</div>
+<a id="a1bcffa985a63e2d0fceb0159631fe146" name="a1bcffa985a63e2d0fceb0159631fe146"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bcffa985a63e2d0fceb0159631fe146">&#9670;&#160;</a></span>getVertex() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="#affcbb33727f48276453e04e5a85aec45">vertex_type</a> &amp; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::getVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Вершина по идентификатору (только чтение). </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00270">270</a></p>
+
+</div>
+</div>
+<a id="acbff3ca63b01a8b46610e5df7fdd4e71" name="acbff3ca63b01a8b46610e5df7fdd4e71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acbff3ca63b01a8b46610e5df7fdd4e71">&#9670;&#160;</a></span>hasEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::hasEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>true, если в графе есть ребро from -&gt; to. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00145">145</a></p>
+
+</div>
+</div>
+<a id="adfbacc59e0ba3dd7c8bcfa4bb0d7a78d" name="adfbacc59e0ba3dd7c8bcfa4bb0d7a78d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adfbacc59e0ba3dd7c8bcfa4bb0d7a78d">&#9670;&#160;</a></span>hasVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::hasVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>true, если вершина с таким идентификатором есть в графе. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00142">142</a></p>
+
+</div>
+</div>
+<a id="aa3538338df4600ba4dc095a8d581d519" name="aa3538338df4600ba4dc095a8d581d519"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3538338df4600ba4dc095a8d581d519">&#9670;&#160;</a></span>incidentEdgeCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::incidentEdgeCount </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>record</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00396">396</a></p>
+
+</div>
+</div>
+<a id="ab6d82773e98755377db2a5b26ea425b1" name="ab6d82773e98755377db2a5b26ea425b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6d82773e98755377db2a5b26ea425b1">&#9670;&#160;</a></span>inDegree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::inDegree </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Число входящих рёбер. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00158">158</a></p>
+
+</div>
+</div>
+<a id="afc759fef210b9036b8c63f831b4e3788" name="afc759fef210b9036b8c63f831b4e3788"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc759fef210b9036b8c63f831b4e3788">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a> &amp; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Присваивание копированием. </p>
+
+</div>
+</div>
+<a id="a94e5188871506db7d555271d43ad51df" name="a94e5188871506db7d555271d43ad51df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94e5188871506db7d555271d43ad51df">&#9670;&#160;</a></span>outDegree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::outDegree </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Число исходящих рёбер. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00161">161</a></p>
+
+</div>
+</div>
+<a id="a74e91b28aafc38464bdd5847a1d8042a" name="a74e91b28aafc38464bdd5847a1d8042a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74e91b28aafc38464bdd5847a1d8042a">&#9670;&#160;</a></span>rbeginAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ae3d7fae9d473bbc3af23414ea0737a93">reverse_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rbeginAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00357">357</a></p>
+
+</div>
+</div>
+<a id="a7d9d656c7a8952c9bb55a9e940aa3d82" name="a7d9d656c7a8952c9bb55a9e940aa3d82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d9d656c7a8952c9bb55a9e940aa3d82">&#9670;&#160;</a></span>rbeginEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rbeginEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00310">310</a></p>
+
+</div>
+</div>
+<a id="ad355745cf3fafe658c9b375a8926d6ea" name="ad355745cf3fafe658c9b375a8926d6ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad355745cf3fafe658c9b375a8926d6ea">&#9670;&#160;</a></span>rbeginIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rbeginIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00325">325</a></p>
+
+</div>
+</div>
+<a id="a4eb2c78f8d70e7e1b8dbdbe4262e68ba" name="a4eb2c78f8d70e7e1b8dbdbe4262e68ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb2c78f8d70e7e1b8dbdbe4262e68ba">&#9670;&#160;</a></span>rbeginVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ac22cafef81477412856d957f921d7845">reverse_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rbeginVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00298">298</a></p>
+
+</div>
+</div>
+<a id="a3e7c4e6be0dbefd151bddd4b5010d097" name="a3e7c4e6be0dbefd151bddd4b5010d097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e7c4e6be0dbefd151bddd4b5010d097">&#9670;&#160;</a></span>removeEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::removeEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет ребро from -&gt; to. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если ребра нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00222">222</a></p>
+
+</div>
+</div>
+<a id="a1b155414c56dfadc10b038d4c94635cd" name="a1b155414c56dfadc10b038d4c94635cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b155414c56dfadc10b038d4c94635cd">&#9670;&#160;</a></span>removeVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::removeVertex </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Удаляет вершину вместе со всеми инцидентными рёбрами. </p>
+<dl class="exception"><dt>Исключения</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classlab4_1_1_graph_error.html" title="Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...">GraphError</a></td><td>если вершины нет. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00212">212</a></p>
+
+</div>
+</div>
+<a id="ada8bf5ac82db00fc9ab6f9a6e3b81e7a" name="ada8bf5ac82db00fc9ab6f9a6e3b81e7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada8bf5ac82db00fc9ab6f9a6e3b81e7a">&#9670;&#160;</a></span>rendAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ae3d7fae9d473bbc3af23414ea0737a93">reverse_adjacent_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rendAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00361">361</a></p>
+
+</div>
+</div>
+<a id="a7f72baab4f2dc51e9868a75c4abd598e" name="a7f72baab4f2dc51e9868a75c4abd598e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f72baab4f2dc51e9868a75c4abd598e">&#9670;&#160;</a></span>rendEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0afc190fb59f90a920929f1bf4c0548e">reverse_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rendEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00311">311</a></p>
+
+</div>
+</div>
+<a id="ad636bcd2edfc25ff30c1ac2feeb0da57" name="ad636bcd2edfc25ff30c1ac2feeb0da57"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad636bcd2edfc25ff30c1ac2feeb0da57">&#9670;&#160;</a></span>rendIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a465b249a430ea616288b73ceb946b31e">reverse_incident_edge_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rendIncidentEdges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00329">329</a></p>
+
+</div>
+</div>
+<a id="a21744901c4205c4649415cae27d0e080" name="a21744901c4205c4649415cae27d0e080"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21744901c4205c4649415cae27d0e080">&#9670;&#160;</a></span>rendVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ac22cafef81477412856d957f921d7845">reverse_vertex_iterator</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::rendVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00299">299</a></p>
+
+</div>
+</div>
+<a id="abfceb9104b0b9a20e4186827d5e5f176" name="abfceb9104b0b9a20e4186827d5e5f176"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfceb9104b0b9a20e4186827d5e5f176">&#9670;&#160;</a></span>requireEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::requireEdge </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>from</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>to</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00420">420</a></p>
+
+</div>
+</div>
+<a id="a44417b46f8e9a4ea31a9e3c1d263342b" name="a44417b46f8e9a4ea31a9e3c1d263342b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44417b46f8e9a4ea31a9e3c1d263342b">&#9670;&#160;</a></span>requireRecord() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::requireRecord </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00402">402</a></p>
+
+</div>
+</div>
+<a id="a70be9f41d2b3c714bbba65efdd09e33f" name="a70be9f41d2b3c714bbba65efdd09e33f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70be9f41d2b3c714bbba65efdd09e33f">&#9670;&#160;</a></span>requireRecord() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="#a0315f5ab8860378cefb01daddaeec438">Record</a> &amp; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::requireRecord </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00411">411</a></p>
+
+</div>
+</div>
+<a id="a1a51fafd292575847e83fa0f3e5bd395" name="a1a51fafd292575847e83fa0f3e5bd395"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a51fafd292575847e83fa0f3e5bd395">&#9670;&#160;</a></span>vertexCount()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::vertexCount </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel noexcept">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Возвращает</dt><dd>Количество вершин. </dd></dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00136">136</a></p>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Друзья класса и относящимся к классу обозначения</h2>
+<a id="aee2a3cf30e4db3a66c112a46f75ef2c0" name="aee2a3cf30e4db3a66c112a46f75ef2c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee2a3cf30e4db3a66c112a46f75ef2c0">&#9670;&#160;</a></span>operator!=</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator!= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00381">381</a></p>
+
+</div>
+</div>
+<a id="a778fd6bb6294a407cbe5914a0311a44a" name="a778fd6bb6294a407cbe5914a0311a44a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a778fd6bb6294a407cbe5914a0311a44a">&#9670;&#160;</a></span>operator&lt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator&lt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00382">382</a></p>
+
+</div>
+</div>
+<a id="a1760875c6ff32abe255d93bc391918f7" name="a1760875c6ff32abe255d93bc391918f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1760875c6ff32abe255d93bc391918f7">&#9670;&#160;</a></span>operator&lt;=</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator&lt;= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00384">384</a></p>
+
+</div>
+</div>
+<a id="a4ec933e5b29bd3168010a6f0c7456c24" name="a4ec933e5b29bd3168010a6f0c7456c24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ec933e5b29bd3168010a6f0c7456c24">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00380">380</a></p>
+
+</div>
+</div>
+<a id="a5a7e4217d431c0ae69635f65910c9e68" name="a5a7e4217d431c0ae69635f65910c9e68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a7e4217d431c0ae69635f65910c9e68">&#9670;&#160;</a></span>operator&gt;</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator&gt; </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00383">383</a></p>
+
+</div>
+</div>
+<a id="ab0dd314e9a8ff9f6b498c7f9bb4582e5" name="ab0dd314e9a8ff9f6b498c7f9bb4582e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0dd314e9a8ff9f6b498c7f9bb4582e5">&#9670;&#160;</a></span>operator&gt;=</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator&gt;= </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt; T &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00385">385</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="adf0963a92e0c494fcd7ac856b95db56b" name="adf0963a92e0c494fcd7ac856b95db56b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf0963a92e0c494fcd7ac856b95db56b">&#9670;&#160;</a></span>edgeCount_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#aab4b5c7bf552d61d0acbdfb94ccfd683">size_type</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::edgeCount_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00475">475</a></p>
+
+</div>
+</div>
+<a id="abff30ebf89c0667f9b2dc15b6179568b" name="abff30ebf89c0667f9b2dc15b6179568b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abff30ebf89c0667f9b2dc15b6179568b">&#9670;&#160;</a></span>nextId_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::nextId_ = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00474">474</a></p>
+
+</div>
+</div>
+<a id="a29c0abf407ce791621823ec2591e5f3d" name="a29c0abf407ce791621823ec2591e5f3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29c0abf407ce791621823ec2591e5f3d">&#9670;&#160;</a></span>vertices_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">detail::VertexMap&lt;T&gt; <a class="el" href="classlab4_1_1_directed_graph.html">lab4::DirectedGraph</a>&lt; T &gt;::vertices_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a> строка <a class="el" href="_directed_graph_8hpp_source.html#l00473">473</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>include/lab4/<a class="el" href="_directed_graph_8hpp_source.html">DirectedGraph.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab4.html">lab4</a></li><li class="navelem"><a href="classlab4_1_1_directed_graph.html">DirectedGraph</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

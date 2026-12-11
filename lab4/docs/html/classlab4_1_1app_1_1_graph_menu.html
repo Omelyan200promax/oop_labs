@@ -1,0 +1,779 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Класс lab4::app::GraphMenu</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classlab4_1_1app_1_1_graph_menu.html','','classlab4_1_1app_1_1_graph_menu-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс lab4::app::GraphMenu</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Подменю: операции над ориентированным графом со строковыми значениями вершин.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a99c4d5fe5440dd5c9e0e4ef2c617d8bf" id="r_a99c4d5fe5440dd5c9e0e4ef2c617d8bf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99c4d5fe5440dd5c9e0e4ef2c617d8bf">GraphMenu</a> (<a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;io)</td></tr>
+<tr class="memitem:ad967f53c3ca57220ced887e32732ade0" id="r_ad967f53c3ca57220ced887e32732ade0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad967f53c3ca57220ced887e32732ade0">run</a> ()</td></tr>
+<tr class="memdesc:ad967f53c3ca57220ced887e32732ade0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает подменю.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
+Закрытые типы</h2></td></tr>
+<tr class="memitem:a3260faaadeadf28fee0190b617f57ee7" id="r_a3260faaadeadf28fee0190b617f57ee7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3260faaadeadf28fee0190b617f57ee7">Graph</a> = <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt;std::string&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:abcf4adbe71c2c66942184f9f3e157274" id="r_abcf4adbe71c2c66942184f9f3e157274"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcf4adbe71c2c66942184f9f3e157274">addVertex</a> ()</td></tr>
+<tr class="memitem:a733954d073b6f5e42785e5a68ebe482d" id="r_a733954d073b6f5e42785e5a68ebe482d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a733954d073b6f5e42785e5a68ebe482d">addEdge</a> ()</td></tr>
+<tr class="memitem:af49d972cced14eff781bfeb1b79fa2ed" id="r_af49d972cced14eff781bfeb1b79fa2ed"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af49d972cced14eff781bfeb1b79fa2ed">removeVertex</a> ()</td></tr>
+<tr class="memitem:a419d45bc22130b8e1d39950857c41557" id="r_a419d45bc22130b8e1d39950857c41557"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a419d45bc22130b8e1d39950857c41557">removeEdge</a> ()</td></tr>
+<tr class="memitem:a965a045912448d3c23c80d9913f5351e" id="r_a965a045912448d3c23c80d9913f5351e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a965a045912448d3c23c80d9913f5351e">checkVertex</a> ()</td></tr>
+<tr class="memitem:a7f741917c631a4de569393ce15f1c188" id="r_a7f741917c631a4de569393ce15f1c188"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f741917c631a4de569393ce15f1c188">checkEdge</a> ()</td></tr>
+<tr class="memitem:a724d2fdf4960a0a207581fb434473937" id="r_a724d2fdf4960a0a207581fb434473937"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a724d2fdf4960a0a207581fb434473937">showVertexDegrees</a> ()</td></tr>
+<tr class="memitem:a673757f987967ab192ce1cf89de20eb9" id="r_a673757f987967ab192ce1cf89de20eb9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a673757f987967ab192ce1cf89de20eb9">showEdgeDegree</a> ()</td></tr>
+<tr class="memitem:a0e567c3864809bfcf3063d142d9bec58" id="r_a0e567c3864809bfcf3063d142d9bec58"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e567c3864809bfcf3063d142d9bec58">showGraph</a> ()</td></tr>
+<tr class="memitem:a491af69b9871e393c82334dabf7d07a5" id="r_a491af69b9871e393c82334dabf7d07a5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a491af69b9871e393c82334dabf7d07a5">showTraversals</a> ()</td></tr>
+<tr class="memitem:a2db1a3d67eaffb2667f96c984ec19313" id="r_a2db1a3d67eaffb2667f96c984ec19313"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2db1a3d67eaffb2667f96c984ec19313">showIncidentEdges</a> ()</td></tr>
+<tr class="memitem:abd0b5b4f033dd7cb5904d7b04cb17a00" id="r_abd0b5b4f033dd7cb5904d7b04cb17a00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd0b5b4f033dd7cb5904d7b04cb17a00">showAdjacentVertices</a> ()</td></tr>
+<tr class="memitem:ae84447ae31bb6e0645577e4e3b9f3d36" id="r_ae84447ae31bb6e0645577e4e3b9f3d36"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae84447ae31bb6e0645577e4e3b9f3d36">eraseVertexByIterator</a> ()</td></tr>
+<tr class="memitem:a7c7056903a24d080d2fbe46bd0bfb0be" id="r_a7c7056903a24d080d2fbe46bd0bfb0be"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c7056903a24d080d2fbe46bd0bfb0be">eraseEdgeByIterator</a> ()</td></tr>
+<tr class="memitem:a103c652e658c14d9a1e7ed18f0056405" id="r_a103c652e658c14d9a1e7ed18f0056405"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a103c652e658c14d9a1e7ed18f0056405">demonstrateCopyAndComparison</a> ()</td></tr>
+<tr class="memitem:a5607afdf261e5b9a28627d99954b18ce" id="r_a5607afdf261e5b9a28627d99954b18ce"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5607afdf261e5b9a28627d99954b18ce">loadSampleGraph</a> ()</td></tr>
+<tr class="memitem:a0f9eb53bf9a0a2fa2a3feb46a00991cd" id="r_a0f9eb53bf9a0a2fa2a3feb46a00991cd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f9eb53bf9a0a2fa2a3feb46a00991cd">clearGraph</a> ()</td></tr>
+<tr class="memitem:a7312e943fcda000530f75fcd5076c31c" id="r_a7312e943fcda000530f75fcd5076c31c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7312e943fcda000530f75fcd5076c31c">askVertexId</a> (const std::string &amp;prompt)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:acfc83b780f47b94434deff2ccf700fbc" id="r_acfc83b780f47b94434deff2ccf700fbc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfc83b780f47b94434deff2ccf700fbc">io_</a></td></tr>
+<tr class="memitem:a98b3b387ab0ec853aa54d8ac78fc3b6a" id="r_a98b3b387ab0ec853aa54d8ac78fc3b6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3260faaadeadf28fee0190b617f57ee7">Graph</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Подменю: операции над ориентированным графом со строковыми значениями вершин. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a> строка <a class="el" href="graph__menu_8hpp_source.html#l00017">17</a></p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Определения типов</h2>
+<a id="a3260faaadeadf28fee0190b617f57ee7" name="a3260faaadeadf28fee0190b617f57ee7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3260faaadeadf28fee0190b617f57ee7">&#9670;&#160;</a></span>Graph</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a3260faaadeadf28fee0190b617f57ee7">lab4::app::GraphMenu::Graph</a> = <a class="el" href="classlab4_1_1_directed_graph.html">DirectedGraph</a>&lt;std::string&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a> строка <a class="el" href="graph__menu_8hpp_source.html#l00026">26</a></p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a99c4d5fe5440dd5c9e0e4ef2c617d8bf" name="a99c4d5fe5440dd5c9e0e4ef2c617d8bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99c4d5fe5440dd5c9e0e4ef2c617d8bf">&#9670;&#160;</a></span>GraphMenu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">lab4::app::GraphMenu::GraphMenu </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>io</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">io</td><td>Ввод-вывод, через который работает меню. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00053">53</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a733954d073b6f5e42785e5a68ebe482d" name="a733954d073b6f5e42785e5a68ebe482d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a733954d073b6f5e42785e5a68ebe482d">&#9670;&#160;</a></span>addEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::addEdge </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00091">91</a></p>
+
+</div>
+</div>
+<a id="abcf4adbe71c2c66942184f9f3e157274" name="abcf4adbe71c2c66942184f9f3e157274"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abcf4adbe71c2c66942184f9f3e157274">&#9670;&#160;</a></span>addVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::addVertex </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00084">84</a></p>
+
+</div>
+</div>
+<a id="a7312e943fcda000530f75fcd5076c31c" name="a7312e943fcda000530f75fcd5076c31c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7312e943fcda000530f75fcd5076c31c">&#9670;&#160;</a></span>askVertexId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> lab4::app::GraphMenu::askVertexId </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;</td>          <td class="paramname"><span class="paramname"><em>prompt</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00079">79</a></p>
+
+</div>
+</div>
+<a id="a7f741917c631a4de569393ce15f1c188" name="a7f741917c631a4de569393ce15f1c188"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f741917c631a4de569393ce15f1c188">&#9670;&#160;</a></span>checkEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::checkEdge </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00120">120</a></p>
+
+</div>
+</div>
+<a id="a965a045912448d3c23c80d9913f5351e" name="a965a045912448d3c23c80d9913f5351e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a965a045912448d3c23c80d9913f5351e">&#9670;&#160;</a></span>checkVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::checkVertex </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00114">114</a></p>
+
+</div>
+</div>
+<a id="a0f9eb53bf9a0a2fa2a3feb46a00991cd" name="a0f9eb53bf9a0a2fa2a3feb46a00991cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f9eb53bf9a0a2fa2a3feb46a00991cd">&#9670;&#160;</a></span>clearGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::clearGraph </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00238">238</a></p>
+
+</div>
+</div>
+<a id="a103c652e658c14d9a1e7ed18f0056405" name="a103c652e658c14d9a1e7ed18f0056405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a103c652e658c14d9a1e7ed18f0056405">&#9670;&#160;</a></span>demonstrateCopyAndComparison()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::demonstrateCopyAndComparison </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00209">209</a></p>
+
+</div>
+</div>
+<a id="a7c7056903a24d080d2fbe46bd0bfb0be" name="a7c7056903a24d080d2fbe46bd0bfb0be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c7056903a24d080d2fbe46bd0bfb0be">&#9670;&#160;</a></span>eraseEdgeByIterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::eraseEdgeByIterator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00192">192</a></p>
+
+</div>
+</div>
+<a id="ae84447ae31bb6e0645577e4e3b9f3d36" name="ae84447ae31bb6e0645577e4e3b9f3d36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae84447ae31bb6e0645577e4e3b9f3d36">&#9670;&#160;</a></span>eraseVertexByIterator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::eraseVertexByIterator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00176">176</a></p>
+
+</div>
+</div>
+<a id="a5607afdf261e5b9a28627d99954b18ce" name="a5607afdf261e5b9a28627d99954b18ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5607afdf261e5b9a28627d99954b18ce">&#9670;&#160;</a></span>loadSampleGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::loadSampleGraph </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00226">226</a></p>
+
+</div>
+</div>
+<a id="a419d45bc22130b8e1d39950857c41557" name="a419d45bc22130b8e1d39950857c41557"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a419d45bc22130b8e1d39950857c41557">&#9670;&#160;</a></span>removeEdge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::removeEdge </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00106">106</a></p>
+
+</div>
+</div>
+<a id="af49d972cced14eff781bfeb1b79fa2ed" name="af49d972cced14eff781bfeb1b79fa2ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af49d972cced14eff781bfeb1b79fa2ed">&#9670;&#160;</a></span>removeVertex()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::removeVertex </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00099">99</a></p>
+
+</div>
+</div>
+<a id="ad967f53c3ca57220ced887e32732ade0" name="ad967f53c3ca57220ced887e32732ade0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad967f53c3ca57220ced887e32732ade0">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::run </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Запускает подменю. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00055">55</a></p>
+
+</div>
+</div>
+<a id="abd0b5b4f033dd7cb5904d7b04cb17a00" name="abd0b5b4f033dd7cb5904d7b04cb17a00"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd0b5b4f033dd7cb5904d7b04cb17a00">&#9670;&#160;</a></span>showAdjacentVertices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showAdjacentVertices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00166">166</a></p>
+
+</div>
+</div>
+<a id="a673757f987967ab192ce1cf89de20eb9" name="a673757f987967ab192ce1cf89de20eb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a673757f987967ab192ce1cf89de20eb9">&#9670;&#160;</a></span>showEdgeDegree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showEdgeDegree </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00134">134</a></p>
+
+</div>
+</div>
+<a id="a0e567c3864809bfcf3063d142d9bec58" name="a0e567c3864809bfcf3063d142d9bec58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e567c3864809bfcf3063d142d9bec58">&#9670;&#160;</a></span>showGraph()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showGraph </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00141">141</a></p>
+
+</div>
+</div>
+<a id="a2db1a3d67eaffb2667f96c984ec19313" name="a2db1a3d67eaffb2667f96c984ec19313"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2db1a3d67eaffb2667f96c984ec19313">&#9670;&#160;</a></span>showIncidentEdges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showIncidentEdges </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00157">157</a></p>
+
+</div>
+</div>
+<a id="a491af69b9871e393c82334dabf7d07a5" name="a491af69b9871e393c82334dabf7d07a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a491af69b9871e393c82334dabf7d07a5">&#9670;&#160;</a></span>showTraversals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showTraversals </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00148">148</a></p>
+
+</div>
+</div>
+<a id="a724d2fdf4960a0a207581fb434473937" name="a724d2fdf4960a0a207581fb434473937"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a724d2fdf4960a0a207581fb434473937">&#9670;&#160;</a></span>showVertexDegrees()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::GraphMenu::showVertexDegrees </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a> строка <a class="el" href="graph__menu_8cpp_source.html#l00127">127</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a98b3b387ab0ec853aa54d8ac78fc3b6a" name="a98b3b387ab0ec853aa54d8ac78fc3b6a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98b3b387ab0ec853aa54d8ac78fc3b6a">&#9670;&#160;</a></span>graph_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a3260faaadeadf28fee0190b617f57ee7">Graph</a> lab4::app::GraphMenu::graph_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a> строка <a class="el" href="graph__menu_8hpp_source.html#l00049">49</a></p>
+
+</div>
+</div>
+<a id="acfc83b780f47b94434deff2ccf700fbc" name="acfc83b780f47b94434deff2ccf700fbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfc83b780f47b94434deff2ccf700fbc">&#9670;&#160;</a></span>io_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; lab4::app::GraphMenu::io_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a> строка <a class="el" href="graph__menu_8hpp_source.html#l00048">48</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>app/<a class="el" href="graph__menu_8hpp_source.html">graph_menu.hpp</a></li>
+<li>app/<a class="el" href="graph__menu_8cpp_source.html">graph_menu.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab4.html">lab4</a></li><li class="navelem"><a href="namespacelab4_1_1app.html">app</a></li><li class="navelem"><a href="classlab4_1_1app_1_1_graph_menu.html">GraphMenu</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Исходный файл app/graph_menu.cpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('graph__menu_8cpp_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">graph_menu.cpp</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="graph__menu_8cpp.html">См. документацию.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#include &quot;<a class="code" href="graph__menu_8hpp.html">graph_menu.hpp</a>&quot;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span> </div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;algorithm&gt;</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#include &lt;iterator&gt;</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;utility&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacelab4_1_1app.html">lab4::app</a> {</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">namespace </span>{</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">const</span> std::vector&lt;std::string&gt; kSampleVertexValues{<span class="stringliteral">&quot;A&quot;</span>, <span class="stringliteral">&quot;B&quot;</span>, <span class="stringliteral">&quot;C&quot;</span>, <span class="stringliteral">&quot;D&quot;</span>, <span class="stringliteral">&quot;E&quot;</span>};</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">const</span> std::vector&lt;std::pair&lt;VertexId, VertexId&gt;&gt; kSampleEdges{{0, 1}, {0, 2}, {1, 2}, {2, 0}, {2, 3}, {3, 3}, {4, 0}};</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>std::string yesNo(<span class="keywordtype">bool</span> value)</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>{</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keywordflow">return</span> value ? <span class="stringliteral">&quot;да&quot;</span> : <span class="stringliteral">&quot;нет&quot;</span>;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>}</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="keywordtype">void</span> printVertex(std::ostream&amp; output, <span class="keyword">const</span> Vertex&lt;std::string&gt;&amp; vertex)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>{</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    output &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; vertex.id() &lt;&lt; <span class="charliteral">&#39;(&#39;</span> &lt;&lt; vertex.value() &lt;&lt; <span class="charliteral">&#39;)&#39;</span>;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>}</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="keywordtype">void</span> printEdge(std::ostream&amp; output, <span class="keyword">const</span> Edge&amp; edge)</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>{</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    output &lt;&lt; <span class="charliteral">&#39; &#39;</span> &lt;&lt; edge.from &lt;&lt; <span class="stringliteral">&quot;-&gt;&quot;</span> &lt;&lt; edge.to;</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>}</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="keywordtype">void</span> printVertices(std::ostream&amp; output, <span class="keyword">const</span> std::string&amp; label, Iterator first, Iterator last)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>{</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    output &lt;&lt; label &lt;&lt; <span class="charliteral">&#39;:&#39;</span>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    std::for_each(first, last, [&amp;output](<span class="keyword">const</span> Vertex&lt;std::string&gt;&amp; vertex) { printVertex(output, vertex); });</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    output &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>}</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span><span class="keyword">template</span> &lt;<span class="keyword">typename</span> Iterator&gt;</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keywordtype">void</span> printEdges(std::ostream&amp; output, <span class="keyword">const</span> std::string&amp; label, Iterator first, Iterator last)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>{</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    output &lt;&lt; label &lt;&lt; <span class="charliteral">&#39;:&#39;</span>;</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>    std::for_each(first, last, [&amp;output](<span class="keyword">const</span> Edge&amp; edge) { printEdge(output, edge); });</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    output &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>}</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>}  <span class="comment">// namespace</span></div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a99c4d5fe5440dd5c9e0e4ef2c617d8bf">   53</a></span><a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a99c4d5fe5440dd5c9e0e4ef2c617d8bf">GraphMenu::GraphMenu</a>(<a class="code hl_class" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; io) : <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>(io) {}</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
+<div class="foldopen" id="foldopen00055" data-start="{" data-end="}">
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#ad967f53c3ca57220ced887e32732ade0">   55</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#ad967f53c3ca57220ced887e32732ade0">GraphMenu::run</a>()</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>{</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>    <span class="keyword">const</span> std::vector&lt;MenuItem&gt; items{</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>        {<span class="stringliteral">&quot;Добавить вершину&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#abcf4adbe71c2c66942184f9f3e157274">addVertex</a>(); }},</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        {<span class="stringliteral">&quot;Добавить ребро&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a733954d073b6f5e42785e5a68ebe482d">addEdge</a>(); }},</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>        {<span class="stringliteral">&quot;Удалить вершину&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#af49d972cced14eff781bfeb1b79fa2ed">removeVertex</a>(); }},</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>        {<span class="stringliteral">&quot;Удалить ребро&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a419d45bc22130b8e1d39950857c41557">removeEdge</a>(); }},</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        {<span class="stringliteral">&quot;Проверить наличие вершины&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a965a045912448d3c23c80d9913f5351e">checkVertex</a>(); }},</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>        {<span class="stringliteral">&quot;Проверить наличие ребра&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7f741917c631a4de569393ce15f1c188">checkEdge</a>(); }},</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        {<span class="stringliteral">&quot;Степень вершины&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a724d2fdf4960a0a207581fb434473937">showVertexDegrees</a>(); }},</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        {<span class="stringliteral">&quot;Степень ребра&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a673757f987967ab192ce1cf89de20eb9">showEdgeDegree</a>(); }},</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        {<span class="stringliteral">&quot;Показать граф и количество вершин и рёбер&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a0e567c3864809bfcf3063d142d9bec58">showGraph</a>(); }},</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        {<span class="stringliteral">&quot;Обход вершин и рёбер (прямой и обратный)&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a491af69b9871e393c82334dabf7d07a5">showTraversals</a>(); }},</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>        {<span class="stringliteral">&quot;Рёбра, инцидентные вершине&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a2db1a3d67eaffb2667f96c984ec19313">showIncidentEdges</a>(); }},</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>        {<span class="stringliteral">&quot;Вершины, смежные вершине&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#abd0b5b4f033dd7cb5904d7b04cb17a00">showAdjacentVertices</a>(); }},</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        {<span class="stringliteral">&quot;Удалить вершину по итератору&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#ae84447ae31bb6e0645577e4e3b9f3d36">eraseVertexByIterator</a>(); }},</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>        {<span class="stringliteral">&quot;Удалить ребро по итератору&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7c7056903a24d080d2fbe46bd0bfb0be">eraseEdgeByIterator</a>(); }},</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        {<span class="stringliteral">&quot;Копирование, присваивание и сравнение графов&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a103c652e658c14d9a1e7ed18f0056405">demonstrateCopyAndComparison</a>(); }},</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>        {<span class="stringliteral">&quot;Загрузить пример графа&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a5607afdf261e5b9a28627d99954b18ce">loadSampleGraph</a>(); }},</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>        {<span class="stringliteral">&quot;Очистить граф&quot;</span>, [<span class="keyword">this</span>] { <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a0f9eb53bf9a0a2fa2a3feb46a00991cd">clearGraph</a>(); }},</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    };</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    <a class="code hl_function" href="namespacelab4_1_1app.html#a2287c8d8cdaddea9d1809535b9d5e743">runMenuLoop</a>(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>, <span class="stringliteral">&quot;Ориентированный граф&quot;</span>, items, <span class="stringliteral">&quot;Назад&quot;</span>);</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>}</div>
+</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span> </div>
+<div class="foldopen" id="foldopen00079" data-start="{" data-end="}">
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">   79</a></span><a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">GraphMenu::askVertexId</a>(<span class="keyword">const</span> std::string&amp; prompt)</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>{</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    <span class="keywordflow">return</span> <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.askNumber&lt;<a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a>&gt;(prompt);</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>}</div>
+</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="foldopen" id="foldopen00084" data-start="{" data-end="}">
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#abcf4adbe71c2c66942184f9f3e157274">   84</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#abcf4adbe71c2c66942184f9f3e157274">GraphMenu::addVertex</a>()</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span>{</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <span class="keyword">const</span> std::string value = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.askLine(<span class="stringliteral">&quot;Значение вершины: &quot;</span>);</div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.addVertex(value);</div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Добавлена вершина с идентификатором &quot;</span> &lt;&lt; <span class="keywordtype">id</span> &lt;&lt; <span class="stringliteral">&quot;.\n&quot;</span>;</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
+<div class="foldopen" id="foldopen00091" data-start="{" data-end="}">
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a733954d073b6f5e42785e5a68ebe482d">   91</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a733954d073b6f5e42785e5a68ebe482d">GraphMenu::addEdge</a>()</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>{</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Из вершины: &quot;</span>);</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;В вершину: &quot;</span>);</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.addEdge(from, to);</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Ребро добавлено.\n&quot;</span>;</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>}</div>
+</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
+<div class="foldopen" id="foldopen00099" data-start="{" data-end="}">
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#af49d972cced14eff781bfeb1b79fa2ed">   99</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#af49d972cced14eff781bfeb1b79fa2ed">GraphMenu::removeVertex</a>()</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>{</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.removeVertex(<span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Вершина удалена вместе с инцидентными рёбрами.\n&quot;</span>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>}</div>
+</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span> </div>
+<div class="foldopen" id="foldopen00106" data-start="{" data-end="}">
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a419d45bc22130b8e1d39950857c41557">  106</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a419d45bc22130b8e1d39950857c41557">GraphMenu::removeEdge</a>()</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>{</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Из вершины: &quot;</span>);</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;В вершину: &quot;</span>);</div>
+<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.removeEdge(from, to);</div>
+<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Ребро удалено.\n&quot;</span>;</div>
+<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>}</div>
+</div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
+<div class="foldopen" id="foldopen00114" data-start="{" data-end="}">
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a965a045912448d3c23c80d9913f5351e">  114</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a965a045912448d3c23c80d9913f5351e">GraphMenu::checkVertex</a>()</div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span>{</div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Вершина есть в графе: &quot;</span> &lt;&lt; yesNo(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.hasVertex(<span class="keywordtype">id</span>)) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>}</div>
+</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span> </div>
+<div class="foldopen" id="foldopen00120" data-start="{" data-end="}">
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a7f741917c631a4de569393ce15f1c188">  120</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7f741917c631a4de569393ce15f1c188">GraphMenu::checkEdge</a>()</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>{</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Из вершины: &quot;</span>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;В вершину: &quot;</span>);</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Ребро есть в графе: &quot;</span> &lt;&lt; yesNo(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.hasEdge(from, to)) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>}</div>
+</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="foldopen" id="foldopen00127" data-start="{" data-end="}">
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a724d2fdf4960a0a207581fb434473937">  127</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a724d2fdf4960a0a207581fb434473937">GraphMenu::showVertexDegrees</a>()</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>{</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Степень: &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.degree(<span class="keywordtype">id</span>) &lt;&lt; <span class="stringliteral">&quot; (входящих: &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.inDegree(<span class="keywordtype">id</span>)</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>              &lt;&lt; <span class="stringliteral">&quot;, исходящих: &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.outDegree(<span class="keywordtype">id</span>) &lt;&lt; <span class="stringliteral">&quot;)\n&quot;</span>;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>}</div>
+</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="foldopen" id="foldopen00134" data-start="{" data-end="}">
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a673757f987967ab192ce1cf89de20eb9">  134</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a673757f987967ab192ce1cf89de20eb9">GraphMenu::showEdgeDegree</a>()</div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>{</div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Из вершины: &quot;</span>);</div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;В вершину: &quot;</span>);</div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Степень ребра (число других рёбер с общей вершиной): &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.edgeDegree(from, to) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>}</div>
+</div>
+<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
+<div class="foldopen" id="foldopen00141" data-start="{" data-end="}">
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a0e567c3864809bfcf3063d142d9bec58">  141</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a0e567c3864809bfcf3063d142d9bec58">GraphMenu::showGraph</a>()</div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>{</div>
+<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Вершин: &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.vertexCount() &lt;&lt; <span class="stringliteral">&quot;, рёбер: &quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.edgeCount()</div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>              &lt;&lt; <span class="stringliteral">&quot;, граф пуст: &quot;</span> &lt;&lt; yesNo(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.empty()) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span>}</div>
+</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span> </div>
+<div class="foldopen" id="foldopen00148" data-start="{" data-end="}">
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a491af69b9871e393c82334dabf7d07a5">  148</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a491af69b9871e393c82334dabf7d07a5">GraphMenu::showTraversals</a>()</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>    std::ostream&amp; output = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out();</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    printVertices(output, <span class="stringliteral">&quot;Вершины, прямой порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cbeginVertices(), <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cendVertices());</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>    printVertices(output, <span class="stringliteral">&quot;Вершины, обратный порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crbeginVertices(), <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crendVertices());</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    printEdges(output, <span class="stringliteral">&quot;Рёбра, прямой порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cbeginEdges(), <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cendEdges());</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    printEdges(output, <span class="stringliteral">&quot;Рёбра, обратный порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crbeginEdges(), <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crendEdges());</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>}</div>
+</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="foldopen" id="foldopen00157" data-start="{" data-end="}">
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a2db1a3d67eaffb2667f96c984ec19313">  157</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a2db1a3d67eaffb2667f96c984ec19313">GraphMenu::showIncidentEdges</a>()</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>{</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>    std::ostream&amp; output = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out();</div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    printEdges(output, <span class="stringliteral">&quot;Инцидентные рёбра, прямой порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cbeginIncidentEdges(<span class="keywordtype">id</span>), <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cendIncidentEdges(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span>    printEdges(output, <span class="stringliteral">&quot;Инцидентные рёбра, обратный порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crbeginIncidentEdges(<span class="keywordtype">id</span>),</div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>               <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crendIncidentEdges(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>}</div>
+</div>
+<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span> </div>
+<div class="foldopen" id="foldopen00166" data-start="{" data-end="}">
+<div class="line"><a id="l00166" name="l00166"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#abd0b5b4f033dd7cb5904d7b04cb17a00">  166</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#abd0b5b4f033dd7cb5904d7b04cb17a00">GraphMenu::showAdjacentVertices</a>()</div>
+<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>{</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>    std::ostream&amp; output = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out();</div>
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    printVertices(output, <span class="stringliteral">&quot;Смежные вершины, прямой порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cbeginAdjacentVertices(<span class="keywordtype">id</span>),</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                  <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.cendAdjacentVertices(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    printVertices(output, <span class="stringliteral">&quot;Смежные вершины, обратный порядок&quot;</span>, <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crbeginAdjacentVertices(<span class="keywordtype">id</span>),</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>                  <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.crendAdjacentVertices(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>}</div>
+</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span> </div>
+<div class="foldopen" id="foldopen00176" data-start="{" data-end="}">
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#ae84447ae31bb6e0645577e4e3b9f3d36">  176</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#ae84447ae31bb6e0645577e4e3b9f3d36">GraphMenu::eraseVertexByIterator</a>()</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>{</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> <span class="keywordtype">id</span> = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Идентификатор вершины: &quot;</span>);</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classlab4_1_1_directed_graph.html#a3438bdc122557faae6eefb87b1d24201">Graph::vertex_iterator</a> position = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.findVertex(<span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>    <span class="keywordflow">if</span> (position == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.endVertices()) {</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classlab4_1_1_graph_error.html">GraphError</a>(<span class="stringliteral">&quot;Вершина &quot;</span> + std::to_string(<span class="keywordtype">id</span>) + <span class="stringliteral">&quot; не найдена&quot;</span>);</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    }</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classlab4_1_1_directed_graph.html#a3438bdc122557faae6eefb87b1d24201">Graph::vertex_iterator</a> next = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.eraseVertex(position);</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Вершина удалена. &quot;</span>;</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    <span class="keywordflow">if</span> (next == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.endVertices()) {</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>        <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Следующей вершины нет.\n&quot;</span>;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    }</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Следующая вершина: &quot;</span> &lt;&lt; next-&gt;id() &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>}</div>
+</div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span> </div>
+<div class="foldopen" id="foldopen00192" data-start="{" data-end="}">
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a7c7056903a24d080d2fbe46bd0bfb0be">  192</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7c7056903a24d080d2fbe46bd0bfb0be">GraphMenu::eraseEdgeByIterator</a>()</div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>{</div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> from = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;Из вершины: &quot;</span>);</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">VertexId</a> to = <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">askVertexId</a>(<span class="stringliteral">&quot;В вершину: &quot;</span>);</div>
+<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classlab4_1_1_directed_graph.html#a86ab03dd3765cbab50193e5c68d8dff7">Graph::edge_iterator</a> position = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.findEdge(from, to);</div>
+<div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="keywordflow">if</span> (position == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.endEdges()) {</div>
+<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>        <span class="keywordflow">throw</span> <a class="code hl_class" href="classlab4_1_1_graph_error.html">GraphError</a>(<span class="stringliteral">&quot;Ребро &quot;</span> + std::to_string(from) + <span class="stringliteral">&quot; -&gt; &quot;</span> + std::to_string(to) + <span class="stringliteral">&quot; не найдено&quot;</span>);</div>
+<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>    }</div>
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classlab4_1_1_directed_graph.html#a86ab03dd3765cbab50193e5c68d8dff7">Graph::edge_iterator</a> next = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.eraseEdge(position);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Ребро удалено. &quot;</span>;</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <span class="keywordflow">if</span> (next == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.endEdges()) {</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>        <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Следующего ребра нет.\n&quot;</span>;</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>        <span class="keywordflow">return</span>;</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Следующее ребро: &quot;</span> &lt;&lt; next-&gt;<a class="code hl_variable" href="structlab4_1_1_edge.html#aa2a29ad408cb46b2beea1feeee810017">from</a> &lt;&lt; <span class="stringliteral">&quot;-&gt;&quot;</span> &lt;&lt; next-&gt;<a class="code hl_variable" href="structlab4_1_1_edge.html#a5cd2aebbfa62ad796bd8a9c6de39851f">to</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>}</div>
+</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span> </div>
+<div class="foldopen" id="foldopen00209" data-start="{" data-end="}">
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a103c652e658c14d9a1e7ed18f0056405">  209</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a103c652e658c14d9a1e7ed18f0056405">GraphMenu::demonstrateCopyAndComparison</a>()</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>{</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    <span class="keyword">const</span> <a class="code hl_typedef" href="classlab4_1_1app_1_1_graph_menu.html#a3260faaadeadf28fee0190b617f57ee7">Graph</a> copy(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>);</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>    <a class="code hl_typedef" href="classlab4_1_1app_1_1_graph_menu.html#a3260faaadeadf28fee0190b617f57ee7">Graph</a> assigned;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    assigned = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>    <a class="code hl_typedef" href="classlab4_1_1app_1_1_graph_menu.html#a3260faaadeadf28fee0190b617f57ee7">Graph</a> extended(<a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>);</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    extended.<a class="code hl_function" href="classlab4_1_1_directed_graph.html#a12beb3e85bef75669f2f3d7c0f93e0b8">addVertex</a>(<span class="stringliteral">&quot;лишняя&quot;</span>);</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span> </div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>    std::ostream&amp; output = <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out();</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>    output &lt;&lt; <span class="stringliteral">&quot;Копия == оригинал: &quot;</span> &lt;&lt; yesNo(copy == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="stringliteral">&quot;, присвоенный == оригинал: &quot;</span></div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>           &lt;&lt; yesNo(assigned == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    output &lt;&lt; <span class="stringliteral">&quot;После добавления вершины в копию:\n&quot;</span></div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>           &lt;&lt; <span class="stringliteral">&quot;  == &quot;</span> &lt;&lt; yesNo(extended == <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="stringliteral">&quot;, != &quot;</span> &lt;&lt; yesNo(extended != <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>           &lt;&lt; <span class="stringliteral">&quot;  &gt;  &quot;</span> &lt;&lt; yesNo(extended &gt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="stringliteral">&quot;, &lt;  &quot;</span> &lt;&lt; yesNo(extended &lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span></div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>           &lt;&lt; <span class="stringliteral">&quot;  &gt;= &quot;</span> &lt;&lt; yesNo(extended &gt;= <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="stringliteral">&quot;, &lt;= &quot;</span> &lt;&lt; yesNo(extended &lt;= <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>) &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>}</div>
+</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span> </div>
+<div class="foldopen" id="foldopen00226" data-start="{" data-end="}">
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a5607afdf261e5b9a28627d99954b18ce">  226</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a5607afdf261e5b9a28627d99954b18ce">GraphMenu::loadSampleGraph</a>()</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>{</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.clear();</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> std::string&amp; value : kSampleVertexValues) {</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>        <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.addVertex(value);</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>    }</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> <span class="keyword">auto</span>&amp; [from, to] : kSampleEdges) {</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>        <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.addEdge(from, to);</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Загружен пример:\n&quot;</span> &lt;&lt; <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a> &lt;&lt; <span class="charliteral">&#39;\n&#39;</span>;</div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno">  236</span>}</div>
+</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span> </div>
+<div class="foldopen" id="foldopen00238" data-start="{" data-end="}">
+<div class="line"><a id="l00238" name="l00238"></a><span class="lineno"><a class="line" href="classlab4_1_1app_1_1_graph_menu.html#a0f9eb53bf9a0a2fa2a3feb46a00991cd">  238</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="classlab4_1_1app_1_1_graph_menu.html#a0f9eb53bf9a0a2fa2a3feb46a00991cd">GraphMenu::clearGraph</a>()</div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno">  239</span>{</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">graph_</a>.clear();</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span>    <a class="code hl_variable" href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">io_</a>.out() &lt;&lt; <span class="stringliteral">&quot;Граф очищен.\n&quot;</span>;</div>
+<div class="line"><a id="l00242" name="l00242"></a><span class="lineno">  242</span>}</div>
+</div>
+<div class="line"><a id="l00243" name="l00243"></a><span class="lineno">  243</span> </div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno">  244</span>}  <span class="comment">// namespace lab4::app</span></div>
+<div class="ttc" id="aclasslab4_1_1_directed_graph_html_a12beb3e85bef75669f2f3d7c0f93e0b8"><div class="ttname"><a href="classlab4_1_1_directed_graph.html#a12beb3e85bef75669f2f3d7c0f93e0b8">lab4::DirectedGraph::addVertex</a></div><div class="ttdeci">VertexId addVertex(T value)</div><div class="ttdoc">Добавляет вершину.</div><div class="ttdef"><b>Определения</b> <a href="_directed_graph_8hpp_source.html#l00184">DirectedGraph.hpp:184</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_directed_graph_html_a3438bdc122557faae6eefb87b1d24201"><div class="ttname"><a href="classlab4_1_1_directed_graph.html#a3438bdc122557faae6eefb87b1d24201">lab4::DirectedGraph&lt; std::string &gt;::vertex_iterator</a></div><div class="ttdeci">detail::VertexIterator&lt; std::string, false &gt; vertex_iterator</div><div class="ttdef"><b>Определения</b> <a href="_directed_graph_8hpp_source.html#l00082">DirectedGraph.hpp:82</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_directed_graph_html_a86ab03dd3765cbab50193e5c68d8dff7"><div class="ttname"><a href="classlab4_1_1_directed_graph.html#a86ab03dd3765cbab50193e5c68d8dff7">lab4::DirectedGraph&lt; std::string &gt;::edge_iterator</a></div><div class="ttdeci">detail::EdgeIterator&lt; std::string &gt; edge_iterator</div><div class="ttdef"><b>Определения</b> <a href="_directed_graph_8hpp_source.html#l00090">DirectedGraph.hpp:90</a></div></div>
+<div class="ttc" id="aclasslab4_1_1_graph_error_html"><div class="ttname"><a href="classlab4_1_1_graph_error.html">lab4::GraphError</a></div><div class="ttdoc">Исключение, выбрасываемое графом при ошибочной ситуации (нет вершины или ребра, повторное добавление ...</div><div class="ttdef"><b>Определения</b> <a href="_graph_elements_8hpp_source.html#l00024">GraphElements.hpp:24</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_console_io_html"><div class="ttname"><a href="classlab4_1_1app_1_1_console_io.html">lab4::app::ConsoleIo</a></div><div class="ttdoc">Обёртка над потоками ввода-вывода: подсказки и проверка введённых значений.</div><div class="ttdef"><b>Определения</b> <a href="console__io_8hpp_source.html#l00055">console_io.hpp:55</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a0e567c3864809bfcf3063d142d9bec58"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a0e567c3864809bfcf3063d142d9bec58">lab4::app::GraphMenu::showGraph</a></div><div class="ttdeci">void showGraph()</div><div class="ttdef"><b>Определения</b> <a href="#l00141">graph_menu.cpp:141</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a0f9eb53bf9a0a2fa2a3feb46a00991cd"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a0f9eb53bf9a0a2fa2a3feb46a00991cd">lab4::app::GraphMenu::clearGraph</a></div><div class="ttdeci">void clearGraph()</div><div class="ttdef"><b>Определения</b> <a href="#l00238">graph_menu.cpp:238</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a103c652e658c14d9a1e7ed18f0056405"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a103c652e658c14d9a1e7ed18f0056405">lab4::app::GraphMenu::demonstrateCopyAndComparison</a></div><div class="ttdeci">void demonstrateCopyAndComparison()</div><div class="ttdef"><b>Определения</b> <a href="#l00209">graph_menu.cpp:209</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a2db1a3d67eaffb2667f96c984ec19313"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a2db1a3d67eaffb2667f96c984ec19313">lab4::app::GraphMenu::showIncidentEdges</a></div><div class="ttdeci">void showIncidentEdges()</div><div class="ttdef"><b>Определения</b> <a href="#l00157">graph_menu.cpp:157</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a3260faaadeadf28fee0190b617f57ee7"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a3260faaadeadf28fee0190b617f57ee7">lab4::app::GraphMenu::Graph</a></div><div class="ttdeci">DirectedGraph&lt; std::string &gt; Graph</div><div class="ttdef"><b>Определения</b> <a href="graph__menu_8hpp_source.html#l00026">graph_menu.hpp:26</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a419d45bc22130b8e1d39950857c41557"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a419d45bc22130b8e1d39950857c41557">lab4::app::GraphMenu::removeEdge</a></div><div class="ttdeci">void removeEdge()</div><div class="ttdef"><b>Определения</b> <a href="#l00106">graph_menu.cpp:106</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a491af69b9871e393c82334dabf7d07a5"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a491af69b9871e393c82334dabf7d07a5">lab4::app::GraphMenu::showTraversals</a></div><div class="ttdeci">void showTraversals()</div><div class="ttdef"><b>Определения</b> <a href="#l00148">graph_menu.cpp:148</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a5607afdf261e5b9a28627d99954b18ce"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a5607afdf261e5b9a28627d99954b18ce">lab4::app::GraphMenu::loadSampleGraph</a></div><div class="ttdeci">void loadSampleGraph()</div><div class="ttdef"><b>Определения</b> <a href="#l00226">graph_menu.cpp:226</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a673757f987967ab192ce1cf89de20eb9"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a673757f987967ab192ce1cf89de20eb9">lab4::app::GraphMenu::showEdgeDegree</a></div><div class="ttdeci">void showEdgeDegree()</div><div class="ttdef"><b>Определения</b> <a href="#l00134">graph_menu.cpp:134</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a724d2fdf4960a0a207581fb434473937"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a724d2fdf4960a0a207581fb434473937">lab4::app::GraphMenu::showVertexDegrees</a></div><div class="ttdeci">void showVertexDegrees()</div><div class="ttdef"><b>Определения</b> <a href="#l00127">graph_menu.cpp:127</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a7312e943fcda000530f75fcd5076c31c"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a7312e943fcda000530f75fcd5076c31c">lab4::app::GraphMenu::askVertexId</a></div><div class="ttdeci">VertexId askVertexId(const std::string &amp;prompt)</div><div class="ttdef"><b>Определения</b> <a href="#l00079">graph_menu.cpp:79</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a733954d073b6f5e42785e5a68ebe482d"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a733954d073b6f5e42785e5a68ebe482d">lab4::app::GraphMenu::addEdge</a></div><div class="ttdeci">void addEdge()</div><div class="ttdef"><b>Определения</b> <a href="#l00091">graph_menu.cpp:91</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a7c7056903a24d080d2fbe46bd0bfb0be"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a7c7056903a24d080d2fbe46bd0bfb0be">lab4::app::GraphMenu::eraseEdgeByIterator</a></div><div class="ttdeci">void eraseEdgeByIterator()</div><div class="ttdef"><b>Определения</b> <a href="#l00192">graph_menu.cpp:192</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a7f741917c631a4de569393ce15f1c188"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a7f741917c631a4de569393ce15f1c188">lab4::app::GraphMenu::checkEdge</a></div><div class="ttdeci">void checkEdge()</div><div class="ttdef"><b>Определения</b> <a href="#l00120">graph_menu.cpp:120</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a965a045912448d3c23c80d9913f5351e"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a965a045912448d3c23c80d9913f5351e">lab4::app::GraphMenu::checkVertex</a></div><div class="ttdeci">void checkVertex()</div><div class="ttdef"><b>Определения</b> <a href="#l00114">graph_menu.cpp:114</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a98b3b387ab0ec853aa54d8ac78fc3b6a"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a98b3b387ab0ec853aa54d8ac78fc3b6a">lab4::app::GraphMenu::graph_</a></div><div class="ttdeci">Graph graph_</div><div class="ttdef"><b>Определения</b> <a href="graph__menu_8hpp_source.html#l00049">graph_menu.hpp:49</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_a99c4d5fe5440dd5c9e0e4ef2c617d8bf"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#a99c4d5fe5440dd5c9e0e4ef2c617d8bf">lab4::app::GraphMenu::GraphMenu</a></div><div class="ttdeci">GraphMenu(ConsoleIo &amp;io)</div><div class="ttdef"><b>Определения</b> <a href="#l00053">graph_menu.cpp:53</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_abcf4adbe71c2c66942184f9f3e157274"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#abcf4adbe71c2c66942184f9f3e157274">lab4::app::GraphMenu::addVertex</a></div><div class="ttdeci">void addVertex()</div><div class="ttdef"><b>Определения</b> <a href="#l00084">graph_menu.cpp:84</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_abd0b5b4f033dd7cb5904d7b04cb17a00"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#abd0b5b4f033dd7cb5904d7b04cb17a00">lab4::app::GraphMenu::showAdjacentVertices</a></div><div class="ttdeci">void showAdjacentVertices()</div><div class="ttdef"><b>Определения</b> <a href="#l00166">graph_menu.cpp:166</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_acfc83b780f47b94434deff2ccf700fbc"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#acfc83b780f47b94434deff2ccf700fbc">lab4::app::GraphMenu::io_</a></div><div class="ttdeci">ConsoleIo &amp; io_</div><div class="ttdef"><b>Определения</b> <a href="graph__menu_8hpp_source.html#l00048">graph_menu.hpp:48</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_ad967f53c3ca57220ced887e32732ade0"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#ad967f53c3ca57220ced887e32732ade0">lab4::app::GraphMenu::run</a></div><div class="ttdeci">void run()</div><div class="ttdoc">Запускает подменю.</div><div class="ttdef"><b>Определения</b> <a href="#l00055">graph_menu.cpp:55</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_ae84447ae31bb6e0645577e4e3b9f3d36"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#ae84447ae31bb6e0645577e4e3b9f3d36">lab4::app::GraphMenu::eraseVertexByIterator</a></div><div class="ttdeci">void eraseVertexByIterator()</div><div class="ttdef"><b>Определения</b> <a href="#l00176">graph_menu.cpp:176</a></div></div>
+<div class="ttc" id="aclasslab4_1_1app_1_1_graph_menu_html_af49d972cced14eff781bfeb1b79fa2ed"><div class="ttname"><a href="classlab4_1_1app_1_1_graph_menu.html#af49d972cced14eff781bfeb1b79fa2ed">lab4::app::GraphMenu::removeVertex</a></div><div class="ttdeci">void removeVertex()</div><div class="ttdef"><b>Определения</b> <a href="#l00099">graph_menu.cpp:99</a></div></div>
+<div class="ttc" id="agraph__menu_8hpp_html"><div class="ttname"><a href="graph__menu_8hpp.html">graph_menu.hpp</a></div><div class="ttdoc">Меню работы с ориентированным графом.</div></div>
+<div class="ttc" id="anamespacelab4_1_1app_html"><div class="ttname"><a href="namespacelab4_1_1app.html">lab4::app</a></div><div class="ttdef"><b>Определения</b> <a href="console__io_8cpp_source.html#l00010">console_io.cpp:11</a></div></div>
+<div class="ttc" id="anamespacelab4_1_1app_html_a2287c8d8cdaddea9d1809535b9d5e743"><div class="ttname"><a href="namespacelab4_1_1app.html#a2287c8d8cdaddea9d1809535b9d5e743">lab4::app::runMenuLoop</a></div><div class="ttdeci">void runMenuLoop(ConsoleIo &amp;io, const std::string &amp;title, const std::vector&lt; MenuItem &gt; &amp;items, const std::string &amp;exitTitle)</div><div class="ttdoc">Показывает меню и выполняет выбранные пункты, пока не выбран выход.</div><div class="ttdef"><b>Определения</b> <a href="console__io_8cpp_source.html#l00084">console_io.cpp:84</a></div></div>
+<div class="ttc" id="anamespacelab4_html_a5dd421691aff2f93274e9a743ad95282"><div class="ttname"><a href="namespacelab4.html#a5dd421691aff2f93274e9a743ad95282">lab4::VertexId</a></div><div class="ttdeci">std::size_t VertexId</div><div class="ttdoc">Непрозрачный идентификатор вершины; выдаётся графом и никогда не переиспользуется.</div><div class="ttdef"><b>Определения</b> <a href="_graph_elements_8hpp_source.html#l00018">GraphElements.hpp:18</a></div></div>
+<div class="ttc" id="astructlab4_1_1_edge_html_a5cd2aebbfa62ad796bd8a9c6de39851f"><div class="ttname"><a href="structlab4_1_1_edge.html#a5cd2aebbfa62ad796bd8a9c6de39851f">lab4::Edge::to</a></div><div class="ttdeci">VertexId to</div><div class="ttdoc">Вершина, в которую входит ребро.</div><div class="ttdef"><b>Определения</b> <a href="_graph_elements_8hpp_source.html#l00036">GraphElements.hpp:36</a></div></div>
+<div class="ttc" id="astructlab4_1_1_edge_html_aa2a29ad408cb46b2beea1feeee810017"><div class="ttname"><a href="structlab4_1_1_edge.html#aa2a29ad408cb46b2beea1feeee810017">lab4::Edge::from</a></div><div class="ttdeci">VertexId from</div><div class="ttdoc">Вершина, из которой выходит ребро.</div><div class="ttdef"><b>Определения</b> <a href="_graph_elements_8hpp_source.html#l00035">GraphElements.hpp:35</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d422163b96683743ed3963d4aac17747.html">app</a></li><li class="navelem"><a href="graph__menu_8cpp.html">graph_menu.cpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

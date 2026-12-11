@@ -1,0 +1,555 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Класс lab4::app::SortingMenu</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classlab4_1_1app_1_1_sorting_menu.html','','classlab4_1_1app_1_1_sorting_menu-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Класс lab4::app::SortingMenu</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Подменю сортировок: целые числа, строки и объекты <a class="el" href="classlab4_1_1_person.html" title="Человек: имя и возраст.">Person</a>.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:a1989ab4ba43cdd84d7a9414a81d9a0bf" id="r_a1989ab4ba43cdd84d7a9414a81d9a0bf"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1989ab4ba43cdd84d7a9414a81d9a0bf">SortingMenu</a> (<a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;io)</td></tr>
+<tr class="memitem:ac71c0f482a6669fa616022017d10d419" id="r_ac71c0f482a6669fa616022017d10d419"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac71c0f482a6669fa616022017d10d419">run</a> ()</td></tr>
+<tr class="memdesc:ac71c0f482a6669fa616022017d10d419"><td class="mdescLeft">&#160;</td><td class="mdescRight">Запускает подменю.  <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
+Закрытые типы</h2></td></tr>
+<tr class="memitem:a58f63757496532eafe11dce6cefddccc" id="r_a58f63757496532eafe11dce6cefddccc"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58f63757496532eafe11dce6cefddccc">Algorithm</a> { <a class="el" href="#a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9">BinaryTree</a>
+, <a class="el" href="#a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76">MsdRadix</a>
+ }</td></tr>
+<tr class="memdesc:a58f63757496532eafe11dce6cefddccc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Алгоритм сортировки, выбираемый пользователем.  <a href="#a58f63757496532eafe11dce6cefddccc">Подробнее...</a><br /></td></tr>
+<tr class="memitem:afed4d0b351d8ab166caf408c95798928" id="r_afed4d0b351d8ab166caf408c95798928"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afed4d0b351d8ab166caf408c95798928">PersonKey</a> { <a class="el" href="#afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538">Age</a>
+, <a class="el" href="#afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987">Name</a>
+ }</td></tr>
+<tr class="memdesc:afed4d0b351d8ab166caf408c95798928"><td class="mdescLeft">&#160;</td><td class="mdescRight">Поле объекта <a class="el" href="classlab4_1_1_person.html" title="Человек: имя и возраст.">Person</a>, по которому выполняется сортировка.  <a href="#afed4d0b351d8ab166caf408c95798928">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Закрытые члены</h2></td></tr>
+<tr class="memitem:ad13a7e6e71ec06bb4963bf679da475a1" id="r_ad13a7e6e71ec06bb4963bf679da475a1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad13a7e6e71ec06bb4963bf679da475a1">sortIntegers</a> ()</td></tr>
+<tr class="memitem:a79c9f9a48abbabcf74499596623a3d5a" id="r_a79c9f9a48abbabcf74499596623a3d5a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a79c9f9a48abbabcf74499596623a3d5a">sortStrings</a> ()</td></tr>
+<tr class="memitem:ac18cd3a321bc0eaea5c9f1f2f54caa17" id="r_ac18cd3a321bc0eaea5c9f1f2f54caa17"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac18cd3a321bc0eaea5c9f1f2f54caa17">sortPeople</a> ()</td></tr>
+<tr class="memitem:a96eba624889699d9308a4aa3c25ca7d7" id="r_a96eba624889699d9308a4aa3c25ca7d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a58f63757496532eafe11dce6cefddccc">Algorithm</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96eba624889699d9308a4aa3c25ca7d7">askAlgorithm</a> ()</td></tr>
+<tr class="memitem:aa53ad0d19c0ab4e83440956bde39a230" id="r_aa53ad0d19c0ab4e83440956bde39a230"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#afed4d0b351d8ab166caf408c95798928">PersonKey</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa53ad0d19c0ab4e83440956bde39a230">askPersonKey</a> ()</td></tr>
+<tr class="memitem:aba89f8b2c7b590c4a91be644c9991aa3" id="r_aba89f8b2c7b590c4a91be644c9991aa3"><td class="memItemLeft" align="right" valign="top">std::vector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba89f8b2c7b590c4a91be644c9991aa3">readIntegers</a> ()</td></tr>
+<tr class="memitem:ac8a582c299b162df1d1ffbd09991750f" id="r_ac8a582c299b162df1d1ffbd09991750f"><td class="memItemLeft" align="right" valign="top">std::vector&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8a582c299b162df1d1ffbd09991750f">readWords</a> ()</td></tr>
+<tr class="memitem:aba54a88d8007a50f95af4b1f4203ee76" id="r_aba54a88d8007a50f95af4b1f4203ee76"><td class="memItemLeft" align="right" valign="top">std::vector&lt; <a class="el" href="classlab4_1_1_person.html">Person</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba54a88d8007a50f95af4b1f4203ee76">readPeople</a> ()</td></tr>
+<tr class="memitem:a69d8b02de439e89db8d73f102efbd54e" id="r_a69d8b02de439e89db8d73f102efbd54e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69d8b02de439e89db8d73f102efbd54e">sortPeopleBy</a> (<a class="el" href="#a58f63757496532eafe11dce6cefddccc">Algorithm</a> algorithm, <a class="el" href="#afed4d0b351d8ab166caf408c95798928">PersonKey</a> key, std::vector&lt; <a class="el" href="classlab4_1_1_person.html">Person</a> &gt; &amp;people) const</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:a5087806ab79bc61d7a3e58030e21fba3" id="r_a5087806ab79bc61d7a3e58030e21fba3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5087806ab79bc61d7a3e58030e21fba3">io_</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Подменю сортировок: целые числа, строки и объекты <a class="el" href="classlab4_1_1_person.html" title="Человек: имя и возраст.">Person</a>. </p>
+<p>Каждая сортировка выполняется выбранным алгоритмом и сверяется со стандартным std::stable_sort. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a> строка <a class="el" href="sorting__menu_8hpp_source.html#l00021">21</a></p>
+</div><a name="doc-enum-members" id="doc-enum-members"></a><h2 id="header-doc-enum-members" class="groupheader">Перечисления</h2>
+<a id="a58f63757496532eafe11dce6cefddccc" name="a58f63757496532eafe11dce6cefddccc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58f63757496532eafe11dce6cefddccc">&#9670;&#160;</a></span>Algorithm</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#a58f63757496532eafe11dce6cefddccc">lab4::app::SortingMenu::Algorithm</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Алгоритм сортировки, выбираемый пользователем. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9" name="a58f63757496532eafe11dce6cefddcccae083b5dff7c0eb86a4eb0b1d09af46d9"></a>BinaryTree&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76" name="a58f63757496532eafe11dce6cefddccca3cd7561fb5949ed4ea5093a20a91db76"></a>MsdRadix&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a> строка <a class="el" href="sorting__menu_8hpp_source.html#l00031">31</a></p>
+
+</div>
+</div>
+<a id="afed4d0b351d8ab166caf408c95798928" name="afed4d0b351d8ab166caf408c95798928"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afed4d0b351d8ab166caf408c95798928">&#9670;&#160;</a></span>PersonKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum class <a class="el" href="#afed4d0b351d8ab166caf408c95798928">lab4::app::SortingMenu::PersonKey</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel strong">strong</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Поле объекта <a class="el" href="classlab4_1_1_person.html" title="Человек: имя и возраст.">Person</a>, по которому выполняется сортировка. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Элементы перечислений</th></tr><tr><td class="fieldname"><a id="afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538" name="afed4d0b351d8ab166caf408c95798928a9d8d2d5ab12b515182a505f54db7f538"></a>Age&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987" name="afed4d0b351d8ab166caf408c95798928a49ee3087348e8d44e1feda1917443987"></a>Name&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a> строка <a class="el" href="sorting__menu_8hpp_source.html#l00034">34</a></p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="a1989ab4ba43cdd84d7a9414a81d9a0bf" name="a1989ab4ba43cdd84d7a9414a81d9a0bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1989ab4ba43cdd84d7a9414a81d9a0bf">&#9670;&#160;</a></span>SortingMenu()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">lab4::app::SortingMenu::SortingMenu </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>io</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel explicit">explicit</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<dl class="params"><dt>Аргументы</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">io</td><td>Ввод-вывод, через который работает меню. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00067">67</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a96eba624889699d9308a4aa3c25ca7d7" name="a96eba624889699d9308a4aa3c25ca7d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a96eba624889699d9308a4aa3c25ca7d7">&#9670;&#160;</a></span>askAlgorithm()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a58f63757496532eafe11dce6cefddccc">SortingMenu::Algorithm</a> lab4::app::SortingMenu::askAlgorithm </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00079">79</a></p>
+
+</div>
+</div>
+<a id="aa53ad0d19c0ab4e83440956bde39a230" name="aa53ad0d19c0ab4e83440956bde39a230"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa53ad0d19c0ab4e83440956bde39a230">&#9670;&#160;</a></span>askPersonKey()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#afed4d0b351d8ab166caf408c95798928">SortingMenu::PersonKey</a> lab4::app::SortingMenu::askPersonKey </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00094">94</a></p>
+
+</div>
+</div>
+<a id="aba89f8b2c7b590c4a91be644c9991aa3" name="aba89f8b2c7b590c4a91be644c9991aa3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba89f8b2c7b590c4a91be644c9991aa3">&#9670;&#160;</a></span>readIntegers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; int &gt; lab4::app::SortingMenu::readIntegers </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00109">109</a></p>
+
+</div>
+</div>
+<a id="aba54a88d8007a50f95af4b1f4203ee76" name="aba54a88d8007a50f95af4b1f4203ee76"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba54a88d8007a50f95af4b1f4203ee76">&#9670;&#160;</a></span>readPeople()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; <a class="el" href="classlab4_1_1_person.html">Person</a> &gt; lab4::app::SortingMenu::readPeople </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00134">134</a></p>
+
+</div>
+</div>
+<a id="ac8a582c299b162df1d1ffbd09991750f" name="ac8a582c299b162df1d1ffbd09991750f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac8a582c299b162df1d1ffbd09991750f">&#9670;&#160;</a></span>readWords()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt; std::string &gt; lab4::app::SortingMenu::readWords </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00127">127</a></p>
+
+</div>
+</div>
+<a id="ac71c0f482a6669fa616022017d10d419" name="ac71c0f482a6669fa616022017d10d419"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac71c0f482a6669fa616022017d10d419">&#9670;&#160;</a></span>run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::SortingMenu::run </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Запускает подменю. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00069">69</a></p>
+
+</div>
+</div>
+<a id="ad13a7e6e71ec06bb4963bf679da475a1" name="ad13a7e6e71ec06bb4963bf679da475a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad13a7e6e71ec06bb4963bf679da475a1">&#9670;&#160;</a></span>sortIntegers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::SortingMenu::sortIntegers </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00153">153</a></p>
+
+</div>
+</div>
+<a id="ac18cd3a321bc0eaea5c9f1f2f54caa17" name="ac18cd3a321bc0eaea5c9f1f2f54caa17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac18cd3a321bc0eaea5c9f1f2f54caa17">&#9670;&#160;</a></span>sortPeople()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::SortingMenu::sortPeople </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00201">201</a></p>
+
+</div>
+</div>
+<a id="a69d8b02de439e89db8d73f102efbd54e" name="a69d8b02de439e89db8d73f102efbd54e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69d8b02de439e89db8d73f102efbd54e">&#9670;&#160;</a></span>sortPeopleBy()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::SortingMenu::sortPeopleBy </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a58f63757496532eafe11dce6cefddccc">Algorithm</a></td>          <td class="paramname"><span class="paramname"><em>algorithm</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#afed4d0b351d8ab166caf408c95798928">PersonKey</a></td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">std::vector&lt; <a class="el" href="classlab4_1_1_person.html">Person</a> &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>people</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00188">188</a></p>
+
+</div>
+</div>
+<a id="a79c9f9a48abbabcf74499596623a3d5a" name="a79c9f9a48abbabcf74499596623a3d5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79c9f9a48abbabcf74499596623a3d5a">&#9670;&#160;</a></span>sortStrings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void lab4::app::SortingMenu::sortStrings </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a> строка <a class="el" href="sorting__menu_8cpp_source.html#l00174">174</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a5087806ab79bc61d7a3e58030e21fba3" name="a5087806ab79bc61d7a3e58030e21fba3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5087806ab79bc61d7a3e58030e21fba3">&#9670;&#160;</a></span>io_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1app_1_1_console_io.html">ConsoleIo</a>&amp; lab4::app::SortingMenu::io_</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a> строка <a class="el" href="sorting__menu_8hpp_source.html#l00047">47</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов классов находятся в файлах:<ul>
+<li>app/<a class="el" href="sorting__menu_8hpp_source.html">sorting_menu.hpp</a></li>
+<li>app/<a class="el" href="sorting__menu_8cpp_source.html">sorting_menu.cpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab4.html">lab4</a></li><li class="navelem"><a href="namespacelab4_1_1app.html">app</a></li><li class="navelem"><a href="classlab4_1_1app_1_1_sorting_menu.html">SortingMenu</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

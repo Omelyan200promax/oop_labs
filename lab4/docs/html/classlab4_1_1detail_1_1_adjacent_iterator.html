@@ -1,0 +1,704 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Шаблон класса lab4::detail::AdjacentIterator&lt; T, IsConst &gt;</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('classlab4_1_1detail_1_1_adjacent_iterator.html','','classlab4_1_1detail_1_1_adjacent_iterator-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Шаблон класса lab4::detail::AdjacentIterator&lt; T, IsConst &gt;</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Итератор по вершинам, смежным данной (концы исходящих рёбер), в порядке возрастания идентификаторов.  
+ <a href="#details">Подробнее...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Открытые типы</h2></td></tr>
+<tr class="memitem:a131059bb8a51ea9211931610332a893b" id="r_a131059bb8a51ea9211931610332a893b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a131059bb8a51ea9211931610332a893b">iterator_category</a> = std::bidirectional_iterator_tag</td></tr>
+<tr class="memitem:adcec77112dac008327b2cbad5b0e304d" id="r_adcec77112dac008327b2cbad5b0e304d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcec77112dac008327b2cbad5b0e304d">value_type</a> = <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;</td></tr>
+<tr class="memitem:a9168d4f1468a0171679f79bbba246fe1" id="r_a9168d4f1468a0171679f79bbba246fe1"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9168d4f1468a0171679f79bbba246fe1">difference_type</a> = std::ptrdiff_t</td></tr>
+<tr class="memitem:a117a83139a0ea91a244ccd0b99b2262f" id="r_a117a83139a0ea91a244ccd0b99b2262f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a117a83139a0ea91a244ccd0b99b2262f">pointer</a> = std::conditional_t&lt;IsConst, const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;*, <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;*&gt;</td></tr>
+<tr class="memitem:ac77e5f69cd1be39fd1c25bbe98ae020f" id="r_ac77e5f69cd1be39fd1c25bbe98ae020f"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac77e5f69cd1be39fd1c25bbe98ae020f">reference</a> = std::conditional_t&lt;IsConst, const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;&amp;, <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;&amp;&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Открытые члены</h2></td></tr>
+<tr class="memitem:ab5bcf5fc283582d908570c0b2c64cb1f" id="r_ab5bcf5fc283582d908570c0b2c64cb1f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5bcf5fc283582d908570c0b2c64cb1f">AdjacentIterator</a> ()=default</td></tr>
+<tr class="memitem:a50e67821435c1aceac680ea764afb043" id="r_a50e67821435c1aceac680ea764afb043"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50e67821435c1aceac680ea764afb043">AdjacentIterator</a> (<a class="el" href="#a311341b4e857a9868fa422a10d109b35">MapPointer</a> vertices, <a class="el" href="#a6655866f81afbe17539492194fee7389">ListIterator</a> position)</td></tr>
+<tr class="memdesc:a50e67821435c1aceac680ea764afb043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Создаёт итератор по позиции в списке исходящих рёбер.  <br /></td></tr>
+<tr class="memitem:a24aef75bbe5f8b9ed3241c8a65985c72" id="r_a24aef75bbe5f8b9ed3241c8a65985c72"><td class="memTemplParams" colspan="2">template&lt;bool OtherConst&gt; <br />
+requires (IsConst &amp;&amp; !OtherConst)</td></tr>
+<tr class="memitem:a24aef75bbe5f8b9ed3241c8a65985c72 template"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24aef75bbe5f8b9ed3241c8a65985c72">AdjacentIterator</a> (const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&lt; T, OtherConst &gt; &amp;other)</td></tr>
+<tr class="memdesc:a24aef75bbe5f8b9ed3241c8a65985c72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Неявное преобразование изменяемого итератора в константный.  <br /></td></tr>
+<tr class="memitem:a440db0bdc05c971b54920625e1987e07" id="r_a440db0bdc05c971b54920625e1987e07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ac77e5f69cd1be39fd1c25bbe98ae020f">reference</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a440db0bdc05c971b54920625e1987e07">operator*</a> () const</td></tr>
+<tr class="memitem:a93d5eaca61eb52dae042e62d09b48a0d" id="r_a93d5eaca61eb52dae042e62d09b48a0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a117a83139a0ea91a244ccd0b99b2262f">pointer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93d5eaca61eb52dae042e62d09b48a0d">operator-&gt;</a> () const</td></tr>
+<tr class="memitem:ae2b7b010c6f8370835ab85d88fe5d072" id="r_ae2b7b010c6f8370835ab85d88fe5d072"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2b7b010c6f8370835ab85d88fe5d072">operator++</a> ()</td></tr>
+<tr class="memitem:acae705df5bd1dea98b32fb7423bd9ee8" id="r_acae705df5bd1dea98b32fb7423bd9ee8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acae705df5bd1dea98b32fb7423bd9ee8">operator++</a> (int)</td></tr>
+<tr class="memitem:a09ea0b48fd1f6e837c8e9795bcbd97bf" id="r_a09ea0b48fd1f6e837c8e9795bcbd97bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09ea0b48fd1f6e837c8e9795bcbd97bf">operator--</a> ()</td></tr>
+<tr class="memitem:a0d768f93a17cb91bdf05f07cc9487148" id="r_a0d768f93a17cb91bdf05f07cc9487148"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d768f93a17cb91bdf05f07cc9487148">operator--</a> (int)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-types" class="groupheader"><a id="pri-types" name="pri-types"></a>
+Закрытые типы</h2></td></tr>
+<tr class="memitem:a311341b4e857a9868fa422a10d109b35" id="r_a311341b4e857a9868fa422a10d109b35"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a311341b4e857a9868fa422a10d109b35">MapPointer</a> = std::conditional_t&lt;IsConst, const VertexMap&lt;T&gt;*, VertexMap&lt;T&gt;*&gt;</td></tr>
+<tr class="memitem:a6655866f81afbe17539492194fee7389" id="r_a6655866f81afbe17539492194fee7389"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6655866f81afbe17539492194fee7389">ListIterator</a> = OutgoingEdgeList::const_iterator</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pri-attribs" class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Закрытые данные</h2></td></tr>
+<tr class="memitem:acaca11b610772b1bdc422be6acd72de7" id="r_acaca11b610772b1bdc422be6acd72de7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a311341b4e857a9868fa422a10d109b35">MapPointer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acaca11b610772b1bdc422be6acd72de7">vertices_</a> = nullptr</td></tr>
+<tr class="memitem:a5f4379af68a9ed3a201685316aaf11dc" id="r_a5f4379af68a9ed3a201685316aaf11dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6655866f81afbe17539492194fee7389">ListIterator</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f4379af68a9ed3a201685316aaf11dc">position_</a> {}</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
+Друзья</h2></td></tr>
+<tr class="memitem:a0f8b07da0eb6143af00c9c38a089d4cc" id="r_a0f8b07da0eb6143af00c9c38a089d4cc"><td class="memTemplParams" colspan="2">template&lt;typename, bool&gt; </td></tr>
+<tr class="memitem:a0f8b07da0eb6143af00c9c38a089d4cc template"><td class="memItemLeft" align="right" valign="top">class&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f8b07da0eb6143af00c9c38a089d4cc">AdjacentIterator</a></td></tr>
+<tr class="memitem:a017720a77eec7e9d6f8c6bdeb2747fa6" id="r_a017720a77eec7e9d6f8c6bdeb2747fa6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a017720a77eec7e9d6f8c6bdeb2747fa6">operator==</a> (const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp;left, const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp;right)</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename T, bool IsConst&gt;<br />
+class lab4::detail::AdjacentIterator&lt; T, IsConst &gt;</div><p>Итератор по вершинам, смежным данной (концы исходящих рёбер), в порядке возрастания идентификаторов. </p>
+<dl class="tparams"><dt>Параметры шаблона</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">T</td><td>Тип значения вершины. </td></tr>
+    <tr><td class="paramname">IsConst</td><td>true — итератор только для чтения. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00094">94</a></p>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Определения типов</h2>
+<a id="a9168d4f1468a0171679f79bbba246fe1" name="a9168d4f1468a0171679f79bbba246fe1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9168d4f1468a0171679f79bbba246fe1">&#9670;&#160;</a></span>difference_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::difference_type = std::ptrdiff_t</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00101">101</a></p>
+
+</div>
+</div>
+<a id="a131059bb8a51ea9211931610332a893b" name="a131059bb8a51ea9211931610332a893b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a131059bb8a51ea9211931610332a893b">&#9670;&#160;</a></span>iterator_category</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::iterator_category = std::bidirectional_iterator_tag</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00099">99</a></p>
+
+</div>
+</div>
+<a id="a6655866f81afbe17539492194fee7389" name="a6655866f81afbe17539492194fee7389"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6655866f81afbe17539492194fee7389">&#9670;&#160;</a></span>ListIterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::ListIterator = OutgoingEdgeList::const_iterator</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00096">96</a></p>
+
+</div>
+</div>
+<a id="a311341b4e857a9868fa422a10d109b35" name="a311341b4e857a9868fa422a10d109b35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a311341b4e857a9868fa422a10d109b35">&#9670;&#160;</a></span>MapPointer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::MapPointer = std::conditional_t&lt;IsConst, const VertexMap&lt;T&gt;*, VertexMap&lt;T&gt;*&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00095">95</a></p>
+
+</div>
+</div>
+<a id="a117a83139a0ea91a244ccd0b99b2262f" name="a117a83139a0ea91a244ccd0b99b2262f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a117a83139a0ea91a244ccd0b99b2262f">&#9670;&#160;</a></span>pointer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::pointer = std::conditional_t&lt;IsConst, const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;*, <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;*&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00102">102</a></p>
+
+</div>
+</div>
+<a id="ac77e5f69cd1be39fd1c25bbe98ae020f" name="ac77e5f69cd1be39fd1c25bbe98ae020f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac77e5f69cd1be39fd1c25bbe98ae020f">&#9670;&#160;</a></span>reference</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::reference = std::conditional_t&lt;IsConst, const <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;&amp;, <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;&amp;&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00103">103</a></p>
+
+</div>
+</div>
+<a id="adcec77112dac008327b2cbad5b0e304d" name="adcec77112dac008327b2cbad5b0e304d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adcec77112dac008327b2cbad5b0e304d">&#9670;&#160;</a></span>value_type</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::value_type = <a class="el" href="classlab4_1_1_vertex.html">Vertex</a>&lt;T&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00100">100</a></p>
+
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Конструктор(ы)</h2>
+<a id="ab5bcf5fc283582d908570c0b2c64cb1f" name="ab5bcf5fc283582d908570c0b2c64cb1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5bcf5fc283582d908570c0b2c64cb1f">&#9670;&#160;</a></span>AdjacentIterator() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::AdjacentIterator </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a50e67821435c1aceac680ea764afb043" name="a50e67821435c1aceac680ea764afb043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50e67821435c1aceac680ea764afb043">&#9670;&#160;</a></span>AdjacentIterator() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::AdjacentIterator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a311341b4e857a9868fa422a10d109b35">MapPointer</a></td>          <td class="paramname"><span class="paramname"><em>vertices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="#a6655866f81afbe17539492194fee7389">ListIterator</a></td>          <td class="paramname"><span class="paramname"><em>position</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Создаёт итератор по позиции в списке исходящих рёбер. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00108">108</a></p>
+
+</div>
+</div>
+<a id="a24aef75bbe5f8b9ed3241c8a65985c72" name="a24aef75bbe5f8b9ed3241c8a65985c72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24aef75bbe5f8b9ed3241c8a65985c72">&#9670;&#160;</a></span>AdjacentIterator() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<div class="memtemplate">
+template&lt;bool OtherConst&gt; <br />
+requires (IsConst &amp;&amp; !OtherConst)</div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::AdjacentIterator </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&lt; T, OtherConst &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>other</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Неявное преобразование изменяемого итератора в константный. </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00113">113</a></p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Методы</h2>
+<a id="a440db0bdc05c971b54920625e1987e07" name="a440db0bdc05c971b54920625e1987e07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a440db0bdc05c971b54920625e1987e07">&#9670;&#160;</a></span>operator*()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ac77e5f69cd1be39fd1c25bbe98ae020f">reference</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator* </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00117">117</a></p>
+
+</div>
+</div>
+<a id="ae2b7b010c6f8370835ab85d88fe5d072" name="ae2b7b010c6f8370835ab85d88fe5d072"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2b7b010c6f8370835ab85d88fe5d072">&#9670;&#160;</a></span>operator++() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp; <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00120">120</a></p>
+
+</div>
+</div>
+<a id="acae705df5bd1dea98b32fb7423bd9ee8" name="acae705df5bd1dea98b32fb7423bd9ee8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acae705df5bd1dea98b32fb7423bd9ee8">&#9670;&#160;</a></span>operator++() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator++ </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00126">126</a></p>
+
+</div>
+</div>
+<a id="a09ea0b48fd1f6e837c8e9795bcbd97bf" name="a09ea0b48fd1f6e837c8e9795bcbd97bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09ea0b48fd1f6e837c8e9795bcbd97bf">&#9670;&#160;</a></span>operator--() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> &amp; <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator-- </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00133">133</a></p>
+
+</div>
+</div>
+<a id="a0d768f93a17cb91bdf05f07cc9487148" name="a0d768f93a17cb91bdf05f07cc9487148"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d768f93a17cb91bdf05f07cc9487148">&#9670;&#160;</a></span>operator--() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator-- </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00139">139</a></p>
+
+</div>
+</div>
+<a id="a93d5eaca61eb52dae042e62d09b48a0d" name="a93d5eaca61eb52dae042e62d09b48a0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93d5eaca61eb52dae042e62d09b48a0d">&#9670;&#160;</a></span>operator-&gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a117a83139a0ea91a244ccd0b99b2262f">pointer</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::operator-&gt; </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00118">118</a></p>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Друзья класса и относящимся к классу обозначения</h2>
+<a id="a0f8b07da0eb6143af00c9c38a089d4cc" name="a0f8b07da0eb6143af00c9c38a089d4cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f8b07da0eb6143af00c9c38a089d4cc">&#9670;&#160;</a></span>AdjacentIterator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<div class="memtemplate">
+template&lt;typename, bool&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">friend class <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00153">153</a></p>
+
+</div>
+</div>
+<a id="a017720a77eec7e9d6f8c6bdeb2747fa6" name="a017720a77eec7e9d6f8c6bdeb2747fa6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a017720a77eec7e9d6f8c6bdeb2747fa6">&#9670;&#160;</a></span>operator==</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool operator== </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&lt; T, IsConst &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>left</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a>&lt; T, IsConst &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>right</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00146">146</a></p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Данные класса</h2>
+<a id="a5f4379af68a9ed3a201685316aaf11dc" name="a5f4379af68a9ed3a201685316aaf11dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5f4379af68a9ed3a201685316aaf11dc">&#9670;&#160;</a></span>position_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6655866f81afbe17539492194fee7389">ListIterator</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::position_ {}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00156">156</a></p>
+
+</div>
+</div>
+<a id="acaca11b610772b1bdc422be6acd72de7" name="acaca11b610772b1bdc422be6acd72de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acaca11b610772b1bdc422be6acd72de7">&#9670;&#160;</a></span>vertices_</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename T, bool IsConst&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a311341b4e857a9868fa422a10d109b35">MapPointer</a> <a class="el" href="classlab4_1_1detail_1_1_adjacent_iterator.html">lab4::detail::AdjacentIterator</a>&lt; T, IsConst &gt;::vertices_ = nullptr</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="definition">См. определение в файле <a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a> строка <a class="el" href="_graph_iterators_8hpp_source.html#l00155">155</a></p>
+
+</div>
+</div>
+<hr/>Объявления и описания членов класса находятся в файле:<ul>
+<li>include/lab4/<a class="el" href="_graph_iterators_8hpp_source.html">GraphIterators.hpp</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacelab4.html">lab4</a></li><li class="navelem"><a href="namespacelab4_1_1detail.html">detail</a></li><li class="navelem"><a href="classlab4_1_1detail_1_1_adjacent_iterator.html">AdjacentIterator</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

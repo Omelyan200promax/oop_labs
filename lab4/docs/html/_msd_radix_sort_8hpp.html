@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.14.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Лабораторная работа 4. Обобщённое программирование: Файл include/lab4/MsdRadixSort.hpp</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Лабораторная работа 4. Обобщённое программирование
+   </div>
+   <div id="projectbrief">Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Создано системой Doxygen 1.14.0 -->
+<script type="text/javascript">
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+$(function() { codefold.init(); });
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<script type="text/javascript">
+$(function() {
+  initMenu('',true,false,'search.php','Поиск',true);
+  $(function() { init_search(); });
+});
+</script>
+<div id="main-nav"></div>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+$(function(){initNavTree('_msd_radix_sort_8hpp.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Загрузка...</div>
+<div class="SRStatus" id="Searching">Поиск...</div>
+<div class="SRStatus" id="NoMatches">Не найдено</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Файл MsdRadixSort.hpp</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Обобщённая поразрядная сортировка MSD Radix sort (от старшего разряда к младшему).  
+<a href="#details">Подробнее...</a></p>
+<div class="textblock"><code>#include &lt;concepts&gt;</code><br />
+<code>#include &lt;cstddef&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;iterator&gt;</code><br />
+<code>#include &lt;limits&gt;</code><br />
+<code>#include &lt;numeric&gt;</code><br />
+<code>#include &lt;ranges&gt;</code><br />
+<code>#include &lt;string_view&gt;</code><br />
+<code>#include &lt;type_traits&gt;</code><br />
+<code>#include &lt;utility&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div>
+<p><a href="_msd_radix_sort_8hpp_source.html">См. исходные тексты.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Классы</h2></td></tr>
+<tr class="memitem:lab4_3A_3AIdentityKey" id="r_lab4_3A_3AIdentityKey"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structlab4_1_1_identity_key.html">lab4::IdentityKey</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Функтор-ключ по умолчанию: сам элемент является ключом.  <a href="structlab4_1_1_identity_key.html#details">Подробнее...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-namespaces" class="groupheader"><a id="namespaces" name="namespaces"></a>
+Пространства имен</h2></td></tr>
+<tr class="memitem:lab4" id="r_lab4"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelab4.html">lab4</a></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
+Функции</h2></td></tr>
+<tr class="memitem:aa8f1aa2689f42f0879b509423308bb7b" id="r_aa8f1aa2689f42f0879b509423308bb7b"><td class="memTemplParams" colspan="2">template&lt;std::random_access_iterator Iterator, typename KeyFunction = IdentityKey&gt; </td></tr>
+<tr class="memitem:aa8f1aa2689f42f0879b509423308bb7b template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelab4.html#aa8f1aa2689f42f0879b509423308bb7b">lab4::msdRadixSort</a> (Iterator first, Iterator last, KeyFunction keyOf=KeyFunction{})</td></tr>
+<tr class="memdesc:aa8f1aa2689f42f0879b509423308bb7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сортирует диапазон по целочисленному ключу поразрядно, от старшего байта к младшему.  <br /></td></tr>
+<tr class="memitem:a0a46acf5ad99435d7b22da5bd0bb7a06" id="r_a0a46acf5ad99435d7b22da5bd0bb7a06"><td class="memTemplParams" colspan="2">template&lt;std::ranges::random_access_range Range, typename KeyFunction = IdentityKey&gt; <br />
+requires std::ranges::common_range&lt;Range&gt;</td></tr>
+<tr class="memitem:a0a46acf5ad99435d7b22da5bd0bb7a06 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelab4.html#a0a46acf5ad99435d7b22da5bd0bb7a06">lab4::msdRadixSort</a> (Range &amp;&amp;range, KeyFunction keyOf=KeyFunction{})</td></tr>
+<tr class="memdesc:a0a46acf5ad99435d7b22da5bd0bb7a06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сортирует диапазон по целочисленному ключу (вариант для контейнеров и массивов).  <br /></td></tr>
+<tr class="memitem:a15b9a8e10131ca78c8d5833570efb202" id="r_a15b9a8e10131ca78c8d5833570efb202"><td class="memTemplParams" colspan="2">template&lt;std::random_access_iterator Iterator, typename KeyFunction = IdentityKey&gt; </td></tr>
+<tr class="memitem:a15b9a8e10131ca78c8d5833570efb202 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelab4.html#a15b9a8e10131ca78c8d5833570efb202">lab4::msdRadixSortStrings</a> (Iterator first, Iterator last, KeyFunction keyOf=KeyFunction{})</td></tr>
+<tr class="memdesc:a15b9a8e10131ca78c8d5833570efb202"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сортирует диапазон по строковому ключу в лексикографическом порядке байтов.  <br /></td></tr>
+<tr class="memitem:a15c26984c065efbd2ecdc0ea9c71f5d1" id="r_a15c26984c065efbd2ecdc0ea9c71f5d1"><td class="memTemplParams" colspan="2">template&lt;std::ranges::random_access_range Range, typename KeyFunction = IdentityKey&gt; <br />
+requires std::ranges::common_range&lt;Range&gt;</td></tr>
+<tr class="memitem:a15c26984c065efbd2ecdc0ea9c71f5d1 template"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacelab4.html#a15c26984c065efbd2ecdc0ea9c71f5d1">lab4::msdRadixSortStrings</a> (Range &amp;&amp;range, KeyFunction keyOf=KeyFunction{})</td></tr>
+<tr class="memdesc:a15c26984c065efbd2ecdc0ea9c71f5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сортирует диапазон по строковому ключу (вариант для контейнеров и массивов).  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Подробное описание</h2>
+<div class="textblock"><p>Обобщённая поразрядная сортировка MSD Radix sort (от старшего разряда к младшему). </p>
+
+<p class="definition">См. определение в файле <a class="el" href="_msd_radix_sort_8hpp_source.html">MsdRadixSort.hpp</a></p>
+</div></div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_d44c64559bbebec7f509842c48db8b23.html">include</a></li><li class="navelem"><a href="dir_c45a8fae4e2d3304e24a4bfcf3284efe.html">lab4</a></li><li class="navelem"><a href="_msd_radix_sort_8hpp.html">MsdRadixSort.hpp</a></li>
+    <li class="footer">Создано системой <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.14.0 </li>
+  </ul>
+</div>
+</body>
+</html>

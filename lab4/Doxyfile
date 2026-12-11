@@ -1,0 +1,31 @@
+# Doxyfile для лабораторной работы №4.
+# Генерация документации: doxygen Doxyfile (результат появится в каталоге docs/).
+
+PROJECT_NAME           = "Лабораторная работа 4. Обобщённое программирование"
+PROJECT_BRIEF          = "Binary tree sort, MSD Radix sort, ориентированный граф (упорядоченные списки рёбер)"
+OUTPUT_LANGUAGE        = Russian
+OUTPUT_DIRECTORY       = docs
+INPUT_ENCODING         = UTF-8
+
+INPUT                  = README.md include src app
+FILE_PATTERNS          = *.hpp *.cpp *.md
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = README.md
+
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_ANON_NSPACES   = NO
+JAVADOC_AUTOBRIEF      = YES
+MARKDOWN_SUPPORT       = YES
+BUILTIN_STL_SUPPORT    = YES
+ENABLED_SECTIONS       =
+ALIASES                =
+
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+CLASS_DIAGRAMS         = YES
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = YES
