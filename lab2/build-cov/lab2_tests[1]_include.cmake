@@ -1,0 +1,5 @@
+if(EXISTS "D:/PPOIS/oop_labs/lab2/build-cov/lab2_tests[1]_tests.cmake")
+  include("D:/PPOIS/oop_labs/lab2/build-cov/lab2_tests[1]_tests.cmake")
+else()
+  add_test(lab2_tests_NOT_BUILT lab2_tests_NOT_BUILT)
+endif()
