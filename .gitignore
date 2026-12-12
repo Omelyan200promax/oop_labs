@@ -39,3 +39,9 @@ Thumbs.db
 # Временное 
 *.log
 *.tmp
+
+build/
+build-cov/
+docs/
+html/
+latex/

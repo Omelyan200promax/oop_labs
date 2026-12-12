@@ -35,7 +35,7 @@ jobs:
             mingw-w64-ucrt-x86_64-cppcheck
             mingw-w64-ucrt-x86_64-gcovr
 
-      #  Лабораторная 1
+      # ---------- Лабораторная 1 ----------
       - name: Настроить CMake lab1 (с покрытием)
         run: cmake -S lab1 -B lab1/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
 
@@ -45,7 +45,7 @@ jobs:
       - name: Запустить тесты lab1
         run: ctest --test-dir lab1/build --output-on-failure
 
-      #  Лабораторная 2
+      # ---------- Лабораторная 2 ----------
       - name: Настроить CMake lab2 (с покрытием)
         run: cmake -S lab2 -B lab2/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DENABLE_COVERAGE=ON
 
@@ -55,7 +55,6 @@ jobs:
       - name: Запустить тесты lab2
         run: ctest --test-dir lab2/build --output-on-failure
 
-      # --- Проверки для Лабораторной 2 ---
       - name: Проверить покрытие lab2 (>90%)
         run: |
           cd lab2
@@ -65,12 +64,38 @@ jobs:
         run: |
           cppcheck --enable=warning --suppress=objectIndex --error-exitcode=1 -I lab2/include lab2/src lab2/app
 
-  # ДЖОБ 2: Сборка артефакта и Releases (Windows)
+      # ---------- Лабораторная 4 ----------
+      # Покрытие считаем только по тестам: приложение (app) в эту сборку не входит,
+      # иначе его неисполняемые инстанциации шаблонов попадают в отчёт и занижают процент.
+      - name: Настроить CMake lab4 (с покрытием)
+        run: cmake -S lab4 -B lab4/build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS="--coverage -O0"
+
+      - name: Собрать тесты lab4
+        run: cmake --build lab4/build --target lab4_tests
+
+      - name: Запустить тесты lab4
+        run: ctest --test-dir lab4/build --output-on-failure
+
+      - name: Проверить покрытие lab4 (>90%)
+        run: |
+          cd lab4
+          gcovr -r . --filter "src/" --filter "include/" --txt --txt-summary --fail-under-line 90 build/
+
+      - name: Собрать приложение lab4 (без покрытия)
+        run: |
+          cmake -S lab4 -B lab4/build-app -G Ninja -DCMAKE_BUILD_TYPE=Debug
+          cmake --build lab4/build-app --target lab4_app
+
+      - name: Статический анализ lab4 (cppcheck)
+        run: |
+          cppcheck --std=c++20 --enable=warning --suppress=objectIndex --error-exitcode=1 -I lab4/include lab4/src lab4/app
+
+  # ДЖОБ 2: Сборка артефактов и Releases (Windows)
 
   build-release:
     if: startsWith(github.ref, 'refs/tags/v') # только при пуше тега v*
     runs-on: windows-latest
-    needs: test-and-lint # запускать только если тесты и линтер прошли
+    needs: test-and-lint
     steps:
       - name: Скачать код
         uses: actions/checkout@v4
@@ -85,15 +110,19 @@ jobs:
             mingw-w64-ucrt-x86_64-cmake
             mingw-w64-ucrt-x86_64-ninja
 
-      - name: Настроить и собрать Release (статически) lab2
+      - name: Собрать Release (статически) lab2 и lab4
         shell: msys2 {0}
         run: |
           cmake -S lab2 -B lab2/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
           cmake --build lab2/build-release --target lab2_cli
+          cmake -S lab4 -B lab4/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-static"
+          cmake --build lab4/build-release --target lab4_app
 
       - name: Выложить в Releases
         uses: softprops/action-gh-release@v2
         with:
-          files: lab2/build-release/lab2_cli.exe
+          files: |
+            lab2/build-release/lab2_cli.exe
+            lab4/build-release/lab4.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
