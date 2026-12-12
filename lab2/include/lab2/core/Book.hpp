@@ -24,19 +24,19 @@
 class Book
 {
 private:
-    std::string title_; /**< Название. */
-    std::string isbn_; /**< ISBN. */
-    Author author_; /**< Автор. */
-    Publisher publisher_; /**< Издатель. */
-    Genre genre_; /**< Жанр. */
-    Category category_; /**< Категория. */
-    Language language_; /**< Язык издания. */
-    CoverType coverType_; /**< Тип обложки. */
-    Price price_; /**< Текущая цена. */
-    Dimensions dimensions_; /**< Габариты. */
-    CustomDate publicationDate_; /**< Дата издания. */
-    int stockCount_; /**< Остаток в учёте, шт. */
-    Rating rating_; /**< Рейтинг. */
+    std::string title_;           /**< Название. */
+    std::string isbn_;            /**< ISBN. */
+    Author author_;               /**< Автор. */
+    Publisher publisher_;         /**< Издатель. */
+    Genre genre_;                 /**< Жанр. */
+    Category category_;           /**< Категория. */
+    Language language_;           /**< Язык издания. */
+    CoverType coverType_;         /**< Тип обложки. */
+    Price price_;                 /**< Текущая цена. */
+    Dimensions dimensions_;       /**< Габариты. */
+    CustomDate publicationDate_;  /**< Дата издания. */
+    int stockCount_;              /**< Остаток в учёте, шт. */
+    Rating rating_;               /**< Рейтинг. */
     std::vector<Review> reviews_; /**< Отзывы читателей. */
 
 public:
@@ -148,4 +148,4 @@ public:
      * @param percent Размер скидки, % (допустимо (0; 100]).
      */
     void applyDiscount(double percent);
-};
+};
